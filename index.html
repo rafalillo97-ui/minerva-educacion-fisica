@@ -397,16 +397,40 @@ function pintarFood(){
 }
 function addFood(){const n=g('fd-n').value.trim(),gr=g('fd-g').value.trim(),k=parseInt(g('fd-k').value,10);if(!n||!k||isNaN(k))return;const hoy=new Date().toISOString().slice(0,10);let log=read('ef_food',{});if(log.d!==hoy)log={d:hoy,items:[]};log.items.push({n,g:gr,k});store('ef_food',log);g('fd-n').value='';g('fd-g').value='';g('fd-k').value='';pintarFood();}
 
+/* ===== Cesta (nutrición): ocultar áreas no usadas SOLO en la copia embebida ===== */
+const CESTA_HIDE=['embarazo','bebé','bebe','culturismo'];
+function scrubCesta(doc){
+  try{
+    const SEL='.landing-marquee-item, span.label, [role="option"], [role="menuitem"], [role="tab"], li, button, a, .chip, .tag, .category, .objetivo, .goal, .option';
+    doc.querySelectorAll(SEL).forEach(el=>{
+      const t=(el.textContent||'').trim().toLowerCase();
+      if(!t||t.length>30)return;
+      if(CESTA_HIDE.some(k=>t.includes(k))){
+        const box=el.closest('.landing-marquee-item,[role="option"],[role="menuitem"],[role="tab"],li,.chip,.card,.category')||el;
+        box.style.setProperty('display','none','important');
+      }
+    });
+  }catch(e){}
+}
+function hookCesta(){
+  const f=document.querySelector('.appframe iframe');if(!f||f.__hooked)return;f.__hooked=true;
+  const attach=()=>{try{const d=f.contentDocument;if(!d||!d.body)return;scrubCesta(d);
+    if(!d.__cestaObs){const mo=new MutationObserver(()=>{clearTimeout(d.__cestaT);d.__cestaT=setTimeout(()=>scrubCesta(d),120);});mo.observe(d.documentElement,{childList:true,subtree:true});d.__cestaObs=mo;}
+  }catch(e){}};
+  f.addEventListener('load',attach);attach();
+  let n=0;const iv=setInterval(()=>{attach();if(++n>60)clearInterval(iv);},500);
+}
+
 /* ===== Navegación ===== */
 const TITLES={inicio:'Inicio',pruebas:'Pruebas y baremos',entreno:'Entrenamiento',nutricion:'Nutrición',lesiones:'Prevención de lesiones'};
-function nav(sec){document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('on',n.getAttribute('data-sec')===sec));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.getAttribute('data-sec')===sec));g('pagetitle').textContent=TITLES[sec]||'';if('speechSynthesis'in window)speechSynthesis.cancel();if(sec==='entreno')pintarEntreno();document.querySelector('.main').scrollTo({top:0,behavior:'smooth'});}
+function nav(sec){document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('on',n.getAttribute('data-sec')===sec));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.getAttribute('data-sec')===sec));g('pagetitle').textContent=TITLES[sec]||'';if('speechSynthesis'in window)speechSynthesis.cancel();if(sec==='entreno')pintarEntreno();if(sec==='nutricion')hookCesta();document.querySelector('.main').scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.navitem').forEach(n=>n.onclick=()=>nav(n.getAttribute('data-sec')));
 g('btn-back').onclick=()=>{try{window.parent.postMessage('ef-close','*');}catch(e){}};
 
 /* init */
 g('calc').onclick=calc;g('clear').onclick=()=>{Object.values(IN).forEach(id=>g(id).value='');g('res').innerHTML='';};
 /* Nutrición: integrada con la app Cesta (iframe) */
-pintarFichas();
+pintarFichas();hookCesta();
 if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
 </script>
 </body>
