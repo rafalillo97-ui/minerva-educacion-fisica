@@ -83,6 +83,8 @@
   .bar>i{display:block;height:100%;background:var(--blue)}
   .src{font-size:11.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:9px;margin-top:12px}
   .banner{background:#eef4ff;border:1px solid #d3e2ff;border-radius:10px;padding:10px 13px;font-size:13px;color:var(--blue-d);margin-bottom:14px}
+  .appframe{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;height:calc(100vh - 150px);min-height:520px}
+  .appframe iframe{width:100%;height:100%;border:0;display:block}
   .small{font-size:11.5px;color:var(--soft)}
   @media(max-width:700px){.side{width:66px}.brand b,.brand small,.seclabel,.navitem span,.back span{display:none}.navitem{justify-content:center}.wrap,.topbar{padding-left:14px;padding-right:14px}}
 </style>
@@ -155,33 +157,9 @@
 
       <!-- NUTRICION -->
       <section class="sec" data-sec="nutricion">
-        <div class="card">
-          <h2>Calcula tus necesidades</h2>
-          <p class="lead">Mete tus datos y te calculo las calorías y los macronutrientes que necesitas al día según tu objetivo. Después registra lo que comes y ve cuánto te queda.</p>
-          <div class="form">
-            <div class="field"><label>Sexo</label><select id="n-sexo"><option value="H">Hombre</option><option value="M">Mujer</option></select></div>
-            <div class="field"><label>Edad</label><input id="n-edad" inputmode="numeric" placeholder="años"></div>
-            <div class="field"><label>Peso (kg)</label><input id="n-peso" inputmode="decimal" placeholder="kg"></div>
-            <div class="field"><label>Altura (cm)</label><input id="n-alt" inputmode="numeric" placeholder="cm"></div>
-            <div class="field"><label>Actividad</label><select id="n-act"><option value="1.375">Ligera (entreno 2-3 d)</option><option value="1.55" selected>Moderada (4-5 d)</option><option value="1.725">Alta (6-7 d)</option></select></div>
-            <div class="field"><label>Objetivo</label><select id="n-obj"><option value="0">Mantener</option><option value="-1">Perder grasa</option><option value="1">Ganar músculo</option></select></div>
-          </div>
-          <div style="margin-top:13px"><button class="btn primary" id="n-calc">Calcular mi plan</button></div>
-          <div id="n-res" style="margin-top:14px"></div>
-        </div>
-        <div class="card" id="food-card" style="display:none">
-          <h2>🍽️ Lo que como hoy</h2>
-          <p class="lead">Añade cada alimento con sus calorías (mira la etiqueta o usa una referencia). Verás cuánto te queda para tu objetivo.</p>
-          <div class="form" style="grid-template-columns:2fr 1fr 1fr auto;align-items:end">
-            <div class="field"><label>Alimento</label><input id="fd-n" placeholder="p. ej. arroz con pollo"></div>
-            <div class="field"><label>Gramos</label><input id="fd-g" inputmode="numeric" placeholder="g (opcional)"></div>
-            <div class="field"><label>Calorías</label><input id="fd-k" inputmode="numeric" placeholder="kcal"></div>
-            <div class="field"><label>&nbsp;</label><button class="btn primary" id="fd-add">Añadir</button></div>
-          </div>
-          <div id="food-sum" style="margin-top:12px"></div>
-          <div id="food-list" style="margin-top:10px"></div>
-        </div>
-        <div class="card"><p class="src">Cálculo orientativo (fórmula de Mifflin-St Jeor). No sustituye a un dietista-nutricionista. Para perder grasa se aplica un déficit moderado; evita déficits agresivos.</p></div>
+        <div class="banner">Tu nutrición completa está en <b>Cesta</b>: calculadora de macros, lista de la compra, recetas y seguimiento diario. Crea tu cuenta y lleva tu alimentación desde aquí mismo.</div>
+        <div class="appframe"><iframe src="https://rafalillo97-ui.github.io/" title="Cesta · nutrición" loading="lazy" allow="clipboard-write"></iframe></div>
+        <p class="small" style="margin-top:8px">¿No carga aquí dentro? <a href="https://rafalillo97-ui.github.io/" target="_blank" rel="noopener">Abre Cesta en una pestaña nueva</a>.</p>
       </section>
 
       <!-- PREVENCION -->
@@ -427,7 +405,7 @@ g('btn-back').onclick=()=>{try{window.parent.postMessage('ef-close','*');}catch(
 
 /* init */
 g('calc').onclick=calc;g('clear').onclick=()=>{Object.values(IN).forEach(id=>g(id).value='');g('res').innerHTML='';};
-g('n-calc').onclick=nCalc;g('fd-add').onclick=addFood;
+/* Nutrición: integrada con la app Cesta (iframe) */
 pintarFichas();
 if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
 </script>
