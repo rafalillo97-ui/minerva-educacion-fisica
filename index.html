@@ -449,7 +449,7 @@ function pintarFood(){
 function addFood(){const n=g('fd-n').value.trim(),gr=g('fd-g').value.trim(),k=parseInt(g('fd-k').value,10);if(!n||!k||isNaN(k))return;const hoy=new Date().toISOString().slice(0,10);let log=read('ef_food',{});if(log.d!==hoy)log={d:hoy,items:[]};log.items.push({n,g:gr,k});store('ef_food',log);g('fd-n').value='';g('fd-g').value='';g('fd-k').value='';pintarFood();}
 
 /* ===== Cesta (nutrición): ocultar áreas no usadas SOLO en la copia embebida ===== */
-const CESTA_HIDE=['embarazo','bebé','bebe','culturismo'];
+const CESTA_HIDE=['embarazo','bebé','bebe','culturismo','comunidad'];
 function scrubCesta(doc){
   try{
     const SEL='.landing-marquee-item, span.label, [role="option"], [role="menuitem"], [role="tab"], li, button, a, .chip, .tag, .category, .objetivo, .goal, .option';
