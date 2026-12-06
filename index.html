@@ -32,7 +32,7 @@
   .topbar{position:sticky;top:0;background:rgba(244,246,248,.94);backdrop-filter:blur(6px);padding:15px 28px 10px;border-bottom:1px solid var(--line);z-index:5}
   .crumb{font-size:12px;color:var(--soft)}
   .h1{font-size:22px;font-weight:800;margin:3px 0 0}
-  .wrap{padding:20px 28px 70px;max-width:920px}
+  .wrap{padding:22px 30px 70px;max-width:1600px;margin:0 auto}
   .sec{display:none;animation:fade .2s ease}.sec.on{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
@@ -100,6 +100,13 @@
   .week.open .weekbody{display:block}
   .small{font-size:11.5px;color:var(--soft)}
   @media(max-width:700px){.side{width:66px}.brand b,.brand small,.seclabel,.navitem span,.back span{display:none}.navitem{justify-content:center}.wrap,.topbar{padding-left:14px;padding-right:14px}}
+
+  #fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;align-items:start}
+  .weekgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-top:8px}
+  section[data-sec="lesiones"] .card{column-width:360px;column-gap:30px}
+  section[data-sec="lesiones"] .card>h2{column-span:all}
+  section[data-sec="lesiones"] .card>*{break-inside:avoid}
+  @media(max-width:700px){.wrap{padding:16px 14px 70px}section[data-sec="lesiones"] .card{column-width:auto}}
 </style>
 </head>
 <body>
@@ -402,16 +409,16 @@ function pintarEntreno(){
   const testD=addDays(start,42);
   let html='<div class="card"><h2>Tu bloque de entrenamiento · 6 semanas</h2>'+
     '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 8px"><span class="levelbadge lvl-'+nv.lvl+'">Nivel '+LVL[nv.lvl]+'</span><span class="small">media de baremo '+nv.avg+'/100 · apto en '+nv.apt+'/'+nv.tot+'</span></div>'+
-    '<div class="box ok"><h4>Enfoque de este bloque</h4><b>Mejorar:</b> '+(mej.join(', ')||'—')+'. <b>Mantener:</b> '+(man.join(', ')||'—')+'.<br>El plan carga las pruebas a mejorar (más volumen y calidad) y deja las demás en mantenimiento, en función de tus marcas del Punto de partida.</div>'+
-    '<div class="box warn"><h4>Cómo funciona el ciclo</h4>Haz estas <b>6 semanas</b> en orden. Al terminar, repite el <b>test completo de las 5 pruebas</b> (a partir del <b>'+fechaES(testD)+'</b>) y vuelve a <b>Punto de partida</b> con las marcas nuevas: se generará automáticamente el <b>siguiente bloque de 6 semanas</b>, recalculado sobre tu nueva forma.<br><button class="btn primary" style="margin-top:9px" onclick="nav(\'inicio\')">Ya hice el test → actualizar Punto de partida</button></div>'+
+    '<div class="grid2"><div class="box ok"><h4>Enfoque de este bloque</h4><b>Mejorar:</b> '+(mej.join(', ')||'—')+'. <b>Mantener:</b> '+(man.join(', ')||'—')+'.<br>El plan carga las pruebas a mejorar (más volumen y calidad) y deja las demás en mantenimiento, en función de tus marcas del Punto de partida.</div>'+
+    '<div class="box warn"><h4>Cómo funciona el ciclo</h4>Haz estas <b>6 semanas</b> en orden. Al terminar, repite el <b>test completo de las 5 pruebas</b> (a partir del <b>'+fechaES(testD)+'</b>) y vuelve a <b>Punto de partida</b> con las marcas nuevas: se generará automáticamente el <b>siguiente bloque de 6 semanas</b>, recalculado sobre tu nueva forma.<br><button class="btn primary" style="margin-top:9px" onclick="nav(\'inicio\')">Ya hice el test → actualizar Punto de partida</button></div></div>'+
     '<h3>Progresión del bloque</h3><div style="overflow-x:auto"><table><thead><tr><th>Sem.</th><th class="l">Fase</th><th class="l">Qué cambia</th></tr></thead><tbody>'+
     FASES.map((f,i)=>'<tr><td>'+(i+1)+'</td><td class="l">'+f+'</td><td class="l">'+(i<5?'Sube un poco la carga sobre la semana anterior en las pruebas a mejorar':'Baja el volumen y haz el test de las 5 pruebas al final')+'</td></tr>').join('')+
     '</tbody></table></div></div>';
-  html+='<div class="card"><h2>Semana a semana</h2><p class="lead small">Toca cada semana para desplegarla.</p>';
+  html+='<div class="card"><h2>Semana a semana</h2><p class="lead small">Toca cada semana para desplegarla.</p><div class="weekgrid">';
   for(let w=1;w<=6;w++){const days=semana(w,roles,R.order,P,nv.lvl);
     html+='<div class="week'+(w===1?' open':'')+'"><div class="weekhead"><b>Semana '+w+' · '+FASES[w-1]+'</b><span class="small">'+days.length+' sesiones</span></div><div class="weekbody">'+
       days.map(d=>'<p style="margin:6px 0"><span class="daytag">'+d[0]+'</span>'+d[1]+'</p>').join('')+'</div></div>';}
-  html+='</div>';
+  html+='</div></div>';
   html+=paceCard(pp);
   html+='<div class="card"><h2>📈 Registro de marcas</h2><p class="lead">Apunta tus marcas durante el bloque y mira tu progreso. Se guarda en este dispositivo.</p>'+
     '<div class="form"><div class="field"><label>Fecha</label><input id="t-fecha" type="date"></div><div class="field"><label>Flexiones</label><input id="t-pot" inputmode="numeric" placeholder="reps"></div><div class="field"><label>Plancha</label><input id="t-pla" placeholder="2:10"></div><div class="field"><label>2.000 m</label><input id="t-res" placeholder="9:40"></div><div class="field"><label>Agilidad</label><input id="t-agi" placeholder="14,8"></div><div class="field"><label>Natación</label><input id="t-nat" placeholder="0:59"></div></div>'+
