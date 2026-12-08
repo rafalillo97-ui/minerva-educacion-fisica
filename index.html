@@ -492,7 +492,7 @@ function scrubCesta(doc){
 }
 function hookCesta(){
   const f=document.querySelector('.appframe iframe');if(!f||f.__hooked)return;f.__hooked=true;
-  const attach=()=>{try{const d=f.contentDocument;if(!d||!d.body)return;scrubCesta(d);
+  const attach=()=>{try{const d=f.contentDocument;if(!d||!d.body)return;scrubCesta(d);if(d.head&&!d.getElementById('ef-fix-hdr')){const st=d.createElement('style');st.id='ef-fix-hdr';st.textContent='#planPill{flex-shrink:1!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important}#planPill+div{position:relative;z-index:3}';d.head.appendChild(st);}
     if(!d.__cestaObs){const mo=new MutationObserver(()=>scrubCesta(d));mo.observe(d.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});d.__cestaObs=mo;}
   }catch(e){}};
   f.addEventListener('load',attach);attach();
