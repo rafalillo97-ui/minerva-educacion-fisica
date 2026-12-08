@@ -507,7 +507,7 @@ function hookCesta(){
 const TITLES={inicio:'Inicio',pruebas:'Pruebas y baremos',entreno:'Entrenamiento',nutricion:'Nutrición',lesiones:'Prevención de lesiones'};
 function nav(sec){document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('on',n.getAttribute('data-sec')===sec));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.getAttribute('data-sec')===sec));g('pagetitle').textContent=TITLES[sec]||'';document.body.classList.toggle('cesta-full',sec==='nutricion');if('speechSynthesis'in window)speechSynthesis.cancel();if(sec==='entreno')pintarEntreno();if(sec==='nutricion')hookCesta();window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.navitem').forEach(n=>n.onclick=()=>nav(n.getAttribute('data-sec')));
-g('btn-back').onclick=()=>{if(window.parent!==window){parent.postMessage('ef-close','*');}else{location.href='https://script.google.com/macros/s/AKfycbzrlfWciE8UY_ro_c-07339nQBb0gIc5OeYutk70967X9WE5Ve6txAIq058kMkv1I_h-A/exec';}};
+g('btn-back').onclick=()=>{location.href='https://script.google.com/macros/s/AKfycbzrlfWciE8UY_ro_c-07339nQBb0gIc5OeYutk70967X9WE5Ve6txAIq058kMkv1I_h-A/exec';};
 (()=>{const cv=g('cesta-volver');if(cv)cv.onclick=()=>nav('inicio');})();
 
 /* init */
