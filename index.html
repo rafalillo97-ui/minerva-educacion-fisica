@@ -13,9 +13,9 @@
     --warn:#9a5a00; --warnbg:#fdf3e2; --chip:#eef2f7;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%}
+  html,body{margin:0}
   body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;display:flex}
-  .side{width:248px;flex:none;background:var(--nav);color:var(--navtext);height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:14px 10px;gap:3px;overflow-y:auto}
+  .side{width:248px;flex:none;background:var(--nav);color:var(--navtext);height:100vh;position:sticky;top:0;align-self:flex-start;display:flex;flex-direction:column;padding:14px 10px;gap:3px;overflow-y:auto}
   .brand{display:flex;gap:11px;align-items:center;padding:6px 8px 12px}
   .brand .logo{width:46px;height:46px;border-radius:50%;background:#fff;flex:none;overflow:hidden;display:grid;place-items:center}
   .brand .logo img{width:100%;height:100%;object-fit:cover}
@@ -28,7 +28,7 @@
   .navitem svg{width:18px;height:18px;flex:none;opacity:.92}
   .navitem:hover{background:#13304f;color:#dfe8f5}
   .navitem.on{background:var(--nav2);color:#fff;border-left-color:var(--gold)}
-  .main{flex:1;min-width:0;height:100vh;overflow-y:auto;position:relative}
+  .main{flex:1;min-width:0;position:relative}
   .topbar{position:sticky;top:0;background:rgba(244,246,248,.94);backdrop-filter:blur(6px);padding:15px 28px 10px;border-bottom:1px solid var(--line);z-index:5}
   .crumb{font-size:12px;color:var(--soft)}
   .h1{font-size:22px;font-weight:800;margin:3px 0 0}
@@ -86,7 +86,7 @@
   .appframe{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;height:calc(100vh - 150px);min-height:520px}
   .appframe iframe{width:100%;height:100%;border:0;display:block}
   body.cesta-full .side,body.cesta-full .topbar{display:none}
-  .sec[data-sec="nutricion"].on{position:absolute;inset:0;margin:0;padding:0;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+  .sec[data-sec="nutricion"].on{position:fixed;inset:0;margin:0;padding:0;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
   .sec[data-sec="nutricion"].on .appframe{flex:1 1 auto;height:auto;min-height:0;border:0;border-radius:0}
   .cesta-bar{flex:none;display:flex;align-items:center;gap:12px;height:46px;padding:0 12px;background:var(--nav);color:#fff}
   .cesta-back{display:flex;align-items:center;gap:6px;background:#1c3a5c;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;font-family:inherit;font-size:13px}
@@ -112,6 +112,13 @@
   .lead{max-width:94ch}
   .banner{max-width:none}
   @media(max-width:700px){table{max-width:none}}
+
+  body.cesta-full{overflow:hidden}
+  *{scrollbar-width:thin;scrollbar-color:#c7cfda transparent}
+  *::-webkit-scrollbar{width:9px;height:9px}
+  *::-webkit-scrollbar-thumb{background:#c7cfda;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+  *::-webkit-scrollbar-thumb:hover{background:#9fb0c6}
+  *::-webkit-scrollbar-track{background:transparent}
 </style>
 </head>
 <body>
@@ -494,9 +501,9 @@ function hookCesta(){
 
 /* ===== Navegación ===== */
 const TITLES={inicio:'Inicio',pruebas:'Pruebas y baremos',entreno:'Entrenamiento',nutricion:'Nutrición',lesiones:'Prevención de lesiones'};
-function nav(sec){document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('on',n.getAttribute('data-sec')===sec));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.getAttribute('data-sec')===sec));g('pagetitle').textContent=TITLES[sec]||'';document.body.classList.toggle('cesta-full',sec==='nutricion');if('speechSynthesis'in window)speechSynthesis.cancel();if(sec==='entreno')pintarEntreno();if(sec==='nutricion')hookCesta();document.querySelector('.main').scrollTo({top:0,behavior:'smooth'});}
+function nav(sec){document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('on',n.getAttribute('data-sec')===sec));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.getAttribute('data-sec')===sec));g('pagetitle').textContent=TITLES[sec]||'';document.body.classList.toggle('cesta-full',sec==='nutricion');if('speechSynthesis'in window)speechSynthesis.cancel();if(sec==='entreno')pintarEntreno();if(sec==='nutricion')hookCesta();window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.navitem').forEach(n=>n.onclick=()=>nav(n.getAttribute('data-sec')));
-g('btn-back').onclick=()=>{try{window.parent.postMessage('ef-close','*');}catch(e){}};
+g('btn-back').onclick=()=>{location.href='https://script.google.com/macros/s/AKfycbzrlfWciE8UY_ro_c-07339nQBb0glc5OeYutk70967X9WE5Ve6txAIq058kMkv1I_h-A/exec';};
 (()=>{const cv=g('cesta-volver');if(cv)cv.onclick=()=>nav('inicio');})();
 
 /* init */
