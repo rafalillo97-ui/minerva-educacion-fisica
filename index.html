@@ -103,10 +103,7 @@
 
   #fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;align-items:start}
   .weekgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-top:8px}
-  section[data-sec="lesiones"] .card{column-width:360px;column-gap:30px}
-  section[data-sec="lesiones"] .card>h2{column-span:all}
-  section[data-sec="lesiones"] .card>*{break-inside:avoid}
-  @media(max-width:700px){.wrap{padding:16px 14px 70px}section[data-sec="lesiones"] .card{column-width:auto}}
+  @media(max-width:700px){.wrap{padding:16px 14px 70px}}
 
   table{max-width:1000px}
   .lead{max-width:94ch}
@@ -122,6 +119,32 @@
 
   .vidwrap{display:block;background:#000}.vidwrap iframe{width:100%;height:100%;border:0;display:block}
   .vidsrc{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;color:var(--blue-d,#1f4e8c);text-decoration:none}.vidsrc:hover{text-decoration:underline}
+
+  .weekgrid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))!important}
+  .dayrow{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.45}
+  .dayrow .daytag{flex:none;margin-top:1px}.dayrow.rest{opacity:.65}
+
+  section[data-sec="lesiones"] .card[id]{scroll-margin-top:96px}
+  .pv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .pv-chips a{cursor:pointer;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);font-size:13px;font-weight:600;text-decoration:none;color:inherit}
+  .pv-chips a:hover{border-color:var(--blue-d)}
+  a[data-go]{cursor:pointer}
+  .pv-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .pv-steps>div{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;line-height:1.5}
+  .pv-steps b{display:block;margin-bottom:4px;color:var(--blue-d)}
+  .pv-les,.pv-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+  .pv-les .box p,.pv-tools .box p{margin:5px 0;font-size:13.5px;line-height:1.5}
+  .pv-t td{padding:5px 6px;vertical-align:top;font-size:13px;text-align:left}
+  .vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:10px}
+  .box .vlist{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .vc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card,#fff)}
+  .vc .th{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer}
+  .vc .th::after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:36px;border-radius:10px;background:rgba(220,0,0,.9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .vc iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+  .vc .vi{padding:8px 10px;font-size:12.5px;line-height:1.35}
+  .vc .vi b{display:block;font-size:13px}
+  .vc .vi a{font-size:11.5px}
+  @media(max-width:700px){.pv-les,.pv-tools{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -203,25 +226,148 @@
       <!-- PREVENCION -->
       <section class="sec" data-sec="lesiones">
         <div class="card">
-          <h2>Prevención de lesiones</h2>
-          <p class="lead">Entrenar fuerte sin lesionarte es lo que te lleva a las pruebas en forma. Tres reglas: calienta siempre, progresa poco a poco (no subas más de ~10% por semana) y respeta el descanso.</p>
-          <h3>Calentamiento (10 min, antes de cada sesión)</h3>
-          <ul>
-            <li>5 min de carrera muy suave o saltar a la comba.</li>
-            <li>Movilidad articular: tobillos, caderas, hombros, cuello.</li>
-            <li>Activación: 10 sentadillas, 10 zancadas, 10 flexiones suaves, 20″ de plancha.</li>
-            <li>2-3 progresiones de carrera si toca correr o circuito.</li>
-          </ul>
-          <h3>Por prueba: qué cuidar</h3>
-          <div class="grid2">
-            <div class="box"><h4 style="color:var(--blue-d)">Flexiones y plancha</h4><ul><li><b>Zonas:</b> hombro, muñeca, lumbar.</li><li>Técnica: cuerpo recto, no hundir la cadera.</li><li>Fortalece hombro (rotadores) y core.</li></ul></div>
-            <div class="box"><h4 style="color:var(--blue-d)">Carrera 2.000 m</h4><ul><li><b>Zonas:</b> periostitis tibial, rodilla, tendón de Aquiles.</li><li>Calzado en buen estado; evita superficies muy duras.</li><li>Sube volumen poco a poco; fortalece gemelo y glúteo.</li></ul></div>
-            <div class="box"><h4 style="color:var(--blue-d)">Agilidad</h4><ul><li><b>Zonas:</b> tobillo y rodilla (cambios de dirección).</li><li>Propiocepción (equilibrio a una pierna).</li><li>Nunca a máxima intensidad en frío.</li></ul></div>
-            <div class="box"><h4 style="color:var(--blue-d)">Natación</h4><ul><li><b>Zonas:</b> hombro.</li><li>Técnica antes que volumen; no fuerces el rango.</li><li>Moviliza el hombro antes de nadar fuerte.</li></ul></div>
+          <h2>Prevención de lesiones y recuperación</h2>
+          <p class="lead">La lesión es lo que más oposiciones arruina: tres semanas parado por una periostitis o un hombro inflamado se comen medio bloque de entrenamiento. Aquí tienes <b>todo lo necesario para entrenar fuerte sin romperte</b>: calentamiento, vuelta a la calma, estiramientos, movilidad, las lesiones típicas de cada prueba, herramientas de recuperación y cómo volver a un estado de energía óptimo. Cada apartado tiene vídeos verificados de fisioterapeutas y entrenadores.</p>
+          <div class="pv-chips">
+            <a data-go="pv-cal">🔥 Calentamiento</a><a data-go="pv-calma">🧊 Vuelta a la calma</a><a data-go="pv-mov">🌀 Movilidad</a><a data-go="pv-les">🩹 Lesiones por prueba</a><a data-go="pv-prehab">🛡️ Rutina preventiva</a><a data-go="pv-tools">🧰 Herramientas</a><a data-go="pv-energia">⚡ Energía y descanso</a><a data-go="pv-lesionado">🚑 Si te lesionas</a>
           </div>
-          <div class="box warn"><h4>Señales de alarma: para y consulta</h4>Dolor agudo que no cede, hinchazón, inestabilidad de una articulación, dolor que empeora con el reposo o que te hace cojear. Mejor perder unos días que un mes.</div>
-          <h3>Recuperación</h3>
-          <ul><li>Duerme 7-9 h: es cuando el cuerpo se adapta y se repara.</li><li>Alterna días duros y suaves; al menos un día de descanso semanal.</li><li>Estira suave e hidrátate al terminar.</li></ul>
+          <div class="grid2" style="margin-top:12px">
+            <div class="box ok"><h4>Las 6 reglas que evitan el 80 % de las lesiones</h4><ol style="margin:0;padding-left:18px">
+              <li><b>Nunca en frío:</b> 10-15′ de calentamiento antes de cada sesión, sin excepciones.</li>
+              <li><b>Regla del 10 %:</b> no subas el volumen semanal (km, repeticiones) más de un 10 % de golpe.</li>
+              <li><b>Duro-suave:</b> nunca dos sesiones intensas de la misma prueba en días seguidos.</li>
+              <li><b>Técnica antes que número:</b> una flexión mal hecha no cuenta en el examen y sí lesiona.</li>
+              <li><b>Duerme 7-9 h:</b> es cuando el cuerpo repara el tejido que has dañado entrenando.</li>
+              <li><b>Fortalece lo que se rompe:</b> 2 sesiones de 15′ a la semana de la rutina preventiva.</li></ol></div>
+            <div class="box warn"><h4>El semáforo del dolor (úsalo en cada sesión)</h4>
+              Puntúa tu molestia de 0 a 10 mientras entrenas y a la mañana siguiente:<br>
+              <b style="color:#15803d">0-3 · Verde:</b> sigue con el plan. Es normal tener agujetas o notar el músculo.<br>
+              <b style="color:#b45309">4-5 · Ámbar:</b> baja intensidad o volumen un 30-50 % y vigila 48 h. Si al día siguiente estás peor, para.<br>
+              <b style="color:#b91c1c">6-10 · Rojo:</b> para esa prueba. Dolor que te hace cojear, cambiar la técnica o que empeora → ve a <a data-go="pv-lesionado">Si te lesionas</a>.</div>
+          </div>
+        </div>
+
+        <div class="card" id="pv-cal">
+          <h2>🔥 Calentamiento (10-15 min antes de CADA sesión)</h2>
+          <p class="lead">Un buen calentamiento sube la temperatura muscular, lubrica las articulaciones y prepara el sistema nervioso. Sigue el método <b>RAMP</b> (el que usan los preparadores físicos de élite): cuatro fases en este orden.</p>
+          <div class="pv-steps">
+            <div><b>1 · Elevar (4-5′)</b>Trote muy suave, comba o bici. Debes poder hablar. Objetivo: empezar a sudar ligeramente.</div>
+            <div><b>2 · Activar (2-3′)</b>10 sentadillas · 10 puentes de glúteo · 10 elevaciones de talón · 20″ de plancha · 10 rotaciones externas de hombro con goma.</div>
+            <div><b>3 · Movilizar (3-4′)</b>Balanceos de pierna (frontal y lateral) ×10 · zancada con giro ×5/lado · círculos de brazos y hombros · tobillo a la pared ×10.</div>
+            <div><b>4 · Potenciar (2-3′)</b>Específico de la prueba del día: 3 rectas progresivas de 60-80 m (carrera), 2 pasadas suaves del circuito (agilidad), 2×5 flexiones explosivas (fuerza), 100 m suaves (natación).</div>
+          </div>
+          <div class="box" style="margin-top:12px"><h4>Lo que NO debes hacer</h4>Estiramientos estáticos largos (más de 30″ por músculo) justo antes de esfuerzos explosivos: reducen la fuerza y la velocidad durante un rato. Déjalos para la vuelta a la calma.</div>
+          <h3>Vídeos para seguir el calentamiento</h3>
+          <div class="vlist" data-ids="bUTHaOrQ85Y,yWegugW_v4c,bQvaiYYNiXc,2coEG3_7LT0"></div>
+        </div>
+
+        <div class="card" id="pv-calma">
+          <h2>🧊 Vuelta a la calma y estiramientos (8-12 min al terminar)</h2>
+          <p class="lead">Ayuda a bajar pulsaciones, quitar tensión y empezar la recuperación. No previene agujetas por sí sola, pero sí mantiene el rango de movimiento que el entrenamiento duro tiende a reducir.</p>
+          <div class="grid2">
+            <div class="box"><h4>Protocolo</h4><ol style="margin:0;padding-left:18px"><li><b>3-5′</b> de trote o caminata suave hasta que la respiración se normalice.</li><li><b>Estiramientos estáticos:</b> 2 × 30-45″ por músculo, sin rebotes, tensión 4-6/10 (nunca dolor).</li><li><b>Respiración:</b> 1-2′ tumbado, inspira 4″ por la nariz y espira 6-8″ por la boca.</li><li>Bebe agua y come algo con proteína en las 2 h siguientes.</li></ol></div>
+            <div class="box"><h4>Qué estirar según la sesión</h4><table class="pv-t"><tbody>
+              <tr><td><b>Carrera</b></td><td>gemelo y sóleo, isquios, cuádriceps, flexor de cadera (psoas), glúteo</td></tr>
+              <tr><td><b>Flexiones / plancha</b></td><td>pectoral en marco de puerta, tríceps, antebrazo y muñeca, dorsal, postura del niño</td></tr>
+              <tr><td><b>Agilidad</b></td><td>aductores, isquios, gemelo, tobillo, glúteo (figura 4)</td></tr>
+              <tr><td><b>Natación</b></td><td>dorsal, pectoral, cápsula posterior del hombro (brazo cruzado), cuello</td></tr></tbody></table></div>
+          </div>
+          <h3>Vídeos: sesiones completas para seguir</h3>
+          <div class="vlist" data-ids="4eNHlJKEQME,oCKgejPEB2I,_UooaCZz4pY,r_6-CDPESz8,w9_hx_ixW-s"></div>
+        </div>
+
+        <div class="card" id="pv-mov">
+          <h2>🌀 Movilidad (días de descanso activo, 10-15 min)</h2>
+          <p class="lead">La movilidad es fuerza en todo el rango articular. Una cadera rígida acorta la zancada y sobrecarga la rodilla; un hombro rígido arruina la brazada y la flexión. Hazla los días de descanso activo del plan y siempre que notes rigidez.</p>
+          <div class="grid2">
+            <div class="box"><h4>Mínimo diario (5 min)</h4>CARs (rotaciones lentas y controladas) de cuello, hombros, caderas y tobillos: 3 vueltas en cada sentido · 10 gatos-vaca · 5 sentadillas profundas mantenidas 5″ · 10 «ángeles» contra la pared.</div>
+            <div class="box"><h4>Puntos clave para tus pruebas</h4><b>Tobillo</b> (carrera y agilidad): rodilla a la pared, objetivo 10-12 cm. <b>Cadera</b> (zancada): flexor de cadera y rotaciones. <b>Columna dorsal y hombro</b> (natación y flexiones): rotaciones torácicas en el suelo y dislocaciones con palo o goma.</div>
+          </div>
+          <h3>Vídeos de movilidad</h3>
+          <div class="vlist" data-ids="PVd7vWbi3-g,1eRJY4hG960,C9bMT1yxzx4,PWQRPQCxdLE"></div>
+        </div>
+
+        <div class="card" id="pv-les">
+          <h2>🩹 Lesiones típicas de cada prueba</h2>
+          <p class="lead">Conoce lo que suele romperse en cada prueba, cómo reconocerlo a tiempo y cómo blindarte. Si lo detectas en la fase «molestia» y actúas, casi nunca llega a lesión.</p>
+
+          <h3>Flexiones y plancha</h3>
+          <div class="pv-les">
+            <div class="box"><h4>Hombro (manguito rotador)</h4><p><b>Síntoma:</b> dolor en la parte delantera o lateral del hombro al bajar en la flexión o al levantar el brazo.</p><p><b>Causa típica:</b> codos muy abiertos (90°), mucho volumen de golpe, rotadores débiles.</p><p><b>Prevención:</b> codos a 45° del cuerpo, rotaciones externas con goma 3×15 dos veces por semana, escápulas activas.</p><div class="vlist" data-ids="3cYRVuG8JCs"></div></div>
+            <div class="box"><h4>Muñeca</h4><p><b>Síntoma:</b> dolor en el dorso de la muñeca con la mano apoyada en extensión.</p><p><b>Causa típica:</b> poca movilidad y fuerza de antebrazo, apoyar el peso en la base de la mano.</p><p><b>Prevención:</b> calentar la muñeca (círculos, apoyos en cuadrupedia), repartir el peso en los nudillos y dedos, fortalecer antebrazo.</p><div class="vlist" data-ids="pbSC_Qllo9k"></div></div>
+            <div class="box"><h4>Zona lumbar</h4><p><b>Síntoma:</b> dolor o «carga» en la parte baja de la espalda durante o después de la plancha.</p><p><b>Causa típica:</b> cadera hundida, glúteo dormido, aguantar segundos con la técnica rota.</p><p><b>Prevención:</b> los 3 grandes de McGill (curl-up, plancha lateral, bird-dog), apretar glúteo durante toda la plancha, parar cuando la cadera caiga.</p><div class="vlist" data-ids="Kz_pVWfk460,QH-7aIXPUtI"></div></div>
+          </div>
+
+          <h3>Carrera de 2.000 m</h3>
+          <div class="pv-les">
+            <div class="box"><h4>Periostitis tibial</h4><p><b>Síntoma:</b> dolor a lo largo del borde interno de la tibia, peor al empezar a correr.</p><p><b>Causa típica:</b> subir los km muy rápido, superficie dura, zapatillas gastadas (más de 600-800 km), sóleo débil.</p><p><b>Prevención:</b> regla del 10 %, elevaciones de talón con rodilla flexionada (sóleo), alternar tierra y asfalto, cambiar calzado a tiempo.</p><div class="vlist" data-ids="IHHsLg0ZsXY,7qelluia-5Y,9rN7yqC3Y2k"></div></div>
+            <div class="box"><h4>Tendón de Aquiles y gemelo</h4><p><b>Síntoma:</b> rigidez y dolor en el tendón por la mañana o al empezar, que mejora al calentar.</p><p><b>Causa típica:</b> muchas series rápidas de golpe, cuestas, gemelo y sóleo poco fuertes.</p><p><b>Prevención:</b> fortalecer gemelo y sóleo (3×15 elevaciones a una pierna, bajando lento en 3-4″), progresar las series poco a poco.</p><div class="vlist" data-ids="ne8tnmjFPiQ,fWJm7kd8tZA"></div></div>
+            <div class="box"><h4>Rodilla del corredor (cintilla iliotibial)</h4><p><b>Síntoma:</b> dolor en la cara externa de la rodilla que aparece a los pocos minutos de correr y obliga a parar.</p><p><b>Causa típica:</b> glúteo medio débil, la rodilla se va hacia dentro, aumento brusco de volumen.</p><p><b>Prevención:</b> fuerza de glúteo medio (puente a una pierna, monster walk con goma, plancha lateral con elevación de pierna).</p><div class="vlist" data-ids="2nc8r_jkmq0,keagmy-Sczg,tgfD76klCJg"></div></div>
+            <div class="box"><h4>Fascia plantar</h4><p><b>Síntoma:</b> pinchazo en el talón o el arco del pie con los primeros pasos de la mañana.</p><p><b>Causa típica:</b> gemelo muy tenso, calzado sin soporte, mucho volumen.</p><p><b>Prevención:</b> automasaje con pelota 2′ por pie al día, estirar gemelo, fortalecer el pie (coger una toalla con los dedos).</p><div class="vlist" data-ids="PdVkAkQOllg,zesnQ1v5wSA"></div></div>
+          </div>
+
+          <h3>Agilidad</h3>
+          <div class="pv-les">
+            <div class="box"><h4>Esguince de tobillo</h4><p><b>Síntoma:</b> torcedura en un apoyo o en un giro, dolor e hinchazón en la cara externa del tobillo.</p><p><b>Causa típica:</b> cambios de dirección en frío o fatigado, mala propiocepción, esguinces anteriores mal recuperados.</p><p><b>Prevención:</b> equilibrio a una pierna 3×30″ (ojos cerrados cuando sea fácil), saltos laterales controlados, nunca el circuito a tope sin calentar.</p><div class="vlist" data-ids="RMdL-XZ8qo8,mz6FiTN-Nls"></div></div>
+            <div class="box"><h4>Isquiotibiales (rotura fibrilar)</h4><p><b>Síntoma:</b> pinchazo repentino detrás del muslo en una salida o aceleración.</p><p><b>Causa típica:</b> sprint sin calentar, fatiga, isquios débiles en fase excéntrica.</p><p><b>Prevención:</b> curl nórdico (el ejercicio con más evidencia para prevenir esta lesión): 2-3×4-6 una o dos veces por semana, progresando poco a poco.</p><div class="vlist" data-ids="dBF0m_7tB0E"></div></div>
+          </div>
+
+          <h3>Natación</h3>
+          <div class="pv-les">
+            <div class="box"><h4>Hombro del nadador</h4><p><b>Síntoma:</b> dolor en la parte delantera del hombro durante la brazada, sobre todo al entrar la mano en el agua.</p><p><b>Causa típica:</b> mala técnica (mano cruzando la línea media, poca rotación del cuerpo), respirar siempre al mismo lado, rotadores débiles.</p><p><b>Prevención:</b> rotación del tronco en cada brazada, respiración bilateral (cada 3), fortalecer rotadores y escápulas fuera del agua.</p><div class="vlist" data-ids="Q1UEwuw5kJI"></div></div>
+          </div>
+        </div>
+
+        <div class="card" id="pv-prehab">
+          <h2>🛡️ Rutina preventiva semanal (2 × 15 min)</h2>
+          <p class="lead">Hazla 2 días por semana, al final de una sesión suave o en un día de descanso activo. Es el «seguro» de todo el bloque: fortalece justo los puntos que se rompen en tus pruebas.</p>
+          <div style="overflow-x:auto"><table><thead><tr><th class="l">Ejercicio</th><th>Series × reps</th><th class="l">Protege</th></tr></thead><tbody>
+            <tr><td class="l">Rotación externa de hombro con goma (codo pegado al cuerpo)</td><td>3 × 15</td><td class="l">hombro: flexiones y natación</td></tr>
+            <tr><td class="l">Elevaciones de talón a una pierna, bajando en 3-4″</td><td>3 × 12-15/lado</td><td class="l">Aquiles, gemelo, periostitis</td></tr>
+            <tr><td class="l">Elevaciones de talón sentado o con rodilla flexionada (sóleo)</td><td>3 × 15</td><td class="l">periostitis tibial</td></tr>
+            <tr><td class="l">Puente de glúteo a una pierna</td><td>3 × 12/lado</td><td class="l">rodilla, lumbar</td></tr>
+            <tr><td class="l">Plancha lateral (con elevación de pierna si es fácil)</td><td>3 × 30″/lado</td><td class="l">cintilla iliotibial, lumbar</td></tr>
+            <tr><td class="l">Bird-dog lento</td><td>3 × 8/lado</td><td class="l">lumbar</td></tr>
+            <tr><td class="l">Curl nórdico (con ayuda de las manos al principio)</td><td>2-3 × 4-6</td><td class="l">isquiotibiales: sprint y agilidad</td></tr>
+            <tr><td class="l">Equilibrio a una pierna (ojos cerrados cuando sea fácil)</td><td>3 × 30″/lado</td><td class="l">tobillo</td></tr>
+            <tr><td class="l">Apoyos de muñeca en cuadrupedia + extensiones de muñeca</td><td>2 × 15</td><td class="l">muñeca</td></tr>
+          </tbody></table></div>
+        </div>
+
+        <div class="card" id="pv-tools">
+          <h2>🧰 Herramientas para estirar y recuperar</h2>
+          <p class="lead">No hace falta gastar mucho: con un rodillo, una pelota y una goma tienes el 90 % de lo útil. Esto es lo que funciona y cómo usar cada cosa.</p>
+          <div class="pv-tools">
+            <div class="box"><h4>Rodillo de espuma (foam roller)</h4><p><b>Para qué:</b> reduce la sensación de rigidez y mejora el rango de movimiento a corto plazo.</p><p><b>Cómo:</b> 60-90″ por zona, lento (unos 2-3 cm por segundo), presión tolerable. Úsalo en gemelos, cuádriceps, glúteo, dorsal y zona dorsal. No lo pases directamente por la zona lumbar ni por encima de la articulación de la rodilla.</p><p><b>Cuándo:</b> antes (1-2′ como parte del calentamiento) o después del entrenamiento.</p><div class="vlist" data-ids="WsAw5__Kogw,5jIHTaIorOg,foaT8ihlApU"></div></div>
+            <div class="box"><h4>Pistola de masaje</h4><p><b>Para qué:</b> lo mismo que el rodillo, más localizado y cómodo.</p><p><b>Cómo:</b> 30-60″ por músculo, deslizándola sin apretar. Cabezal redondo para músculos grandes; nunca sobre huesos, articulaciones, cuello, tendones inflamados ni moratones.</p><div class="vlist" data-ids="eF4ZjC6EBuw,cDIRGq97YZ4"></div></div>
+            <div class="box"><h4>Pelota de lacrosse o de tenis</h4><p><b>Para qué:</b> puntos concretos que el rodillo no alcanza: planta del pie, glúteo (piriforme), pectoral, entre las escápulas.</p><p><b>Cómo:</b> apoya el peso encima, busca el punto tenso y mantén 20-30″ respirando hasta que ceda.</p></div>
+            <div class="box"><h4>Bandas elásticas</h4><p><b>Para qué:</b> calentamiento de hombro (rotaciones externas, «face pull», dislocaciones), activación de glúteo (monster walk) y ayuda en estiramientos.</p><p><b>Consejo:</b> ten una ligera (hombro) y una media o fuerte (glúteo, ayuda en flexiones).</p></div>
+            <div class="box"><h4>Cuerda o toalla de estiramiento</h4><p><b>Para qué:</b> estirar isquios y gemelos tumbado, sin cargar la espalda.</p><p><b>Cómo:</b> boca arriba, pasa la cuerda por la planta del pie y sube la pierna estirada 30-45″.</p></div>
+            <div class="box"><h4>Frío, calor y compresión</h4><p><b>Frío</b> (agua fría o hielo 10-15′): alivia el dolor y es útil cuando tienes dos sesiones duras seguidas o el día antes del test. Evítalo justo después de la fuerza si buscas ganar músculo: puede atenuar la adaptación.</p><p><b>Calor</b> (ducha caliente, sauna): relaja y ayuda a dormir; no lo uses sobre una zona recién lesionada o inflamada.</p><p><b>Medias de compresión:</b> pueden reducir la sensación de piernas cargadas en viajes largos o después de correr.</p></div>
+          </div>
+        </div>
+
+        <div class="card" id="pv-energia">
+          <h2>⚡ Energía y recuperación: volver a tu mejor estado</h2>
+          <p class="lead">No mejoras mientras entrenas, sino mientras te recuperas. Si fallan el sueño, la hidratación o la comida, ningún plan funciona.</p>
+          <div class="pv-tools">
+            <div class="box ok"><h4>😴 Sueño (la herramienta nº 1)</h4><ul><li><b>7-9 h</b> cada noche; en semanas de carga, apunta a 8-9.</li><li>Horario fijo para acostarte y levantarte, también el fin de semana.</li><li>Habitación oscura, fresca (18-20 °C) y sin pantallas 30-60′ antes.</li><li>Nada de cafeína a partir de las 15-16 h.</li><li>Siesta de 20-30′ si has dormido poco (más larga te deja aturdido).</li></ul></div>
+            <div class="box ok"><h4>💧 Hidratación</h4><ul><li>Base diaria orientativa: <b>30-35 ml por kg</b> de peso (70 kg ≈ 2-2,5 L), más en calor.</li><li>Durante el ejercicio: 400-800 ml por hora, a sorbos.</li><li>Si sudas mucho o entrenas más de 60-90′, añade sales (sodio).</li><li>Control fácil: orina de color amarillo claro.</li><li>Pésate antes y después: por cada kg perdido, bebe unos 1,25-1,5 L.</li></ul></div>
+            <div class="box ok"><h4>🍽️ Comer para recuperar</h4><ul><li>En las 2 h tras entrenar: <b>20-40 g de proteína</b> + hidratos (p. ej., yogur griego con avena y fruta, o arroz con pollo).</li><li>Proteína total del día: unos 1,6-2 g por kg de peso.</li><li>Días de carga o de series: más hidratos (arroz, pasta, patata, pan, fruta).</li><li>Plan detallado en el apartado <b>Nutrición</b>.</li></ul></div>
+            <div class="box"><h4>🧘 Bajar revoluciones</h4><p>Respiración 4-7-8 antes de dormir (inspira 4″, retén 7″, espira 8″, 4 ciclos) y una sesión de yoga suave a la semana reducen el estrés y mejoran el sueño.</p><div class="vlist" data-ids="sE5qldxceLg,a4LxzATy-4Y,MfcqM_PlYrI,rjdTh1_8L6o"></div></div>
+            <div class="box warn"><h4>🚦 Señales de que necesitas descansar más</h4><ul><li>Pulsaciones en reposo al despertar 5-7 lpm por encima de lo normal varios días.</li><li>Duermes mal aunque estés cansado.</li><li>Las marcas bajan 2 semanas seguidas sin motivo.</li><li>Irritabilidad, sin ganas de entrenar, catarros frecuentes.</li><li>Agujetas que no se van en 72 h.</li></ul><p><b>Qué hacer:</b> 2-4 días suaves (solo caminar y movilidad) y retoma el plan donde lo dejaste. No intentes recuperar lo perdido.</p></div>
+          </div>
+        </div>
+
+        <div class="card" id="pv-lesionado">
+          <h2>🚑 Si te lesionas: qué hacer las primeras 72 h</h2>
+          <div class="grid2">
+            <div class="box"><h4>Protocolo PEACE &amp; LOVE (el que hoy recomiendan los fisioterapeutas)</h4>
+              <b>Los primeros días (PEACE):</b> <b>P</b>rotege la zona 1-3 días · <b>E</b>leva el miembro · <b>A</b>ntiinflamatorios: evítalos los primeros días salvo indicación médica (pueden frenar la reparación) · <b>C</b>omprime si hay hinchazón · <b>E</b>ducación: entiende la lesión y no te sobretrates.<br><br>
+              <b>Después (LOVE):</b> <b>L</b>oad (carga): vuelve a cargar de forma progresiva guiado por el dolor · <b>O</b>ptimismo · <b>V</b>ascularización: ejercicio aeróbico sin dolor (bici, natación) · <b>E</b>jercicio para recuperar fuerza, movilidad y equilibrio.</div>
+            <div class="box warn"><h4>Ve al médico o al fisio si…</h4><ul><li>Hay un chasquido, deformidad o no puedes apoyar el pie.</li><li>Dolor intenso que no mejora en 48-72 h.</li><li>Hinchazón grande, hematoma o calor en la articulación.</li><li>La articulación «falla» o se sale.</li><li>Hormigueo, pérdida de fuerza o dolor que te despierta por la noche.</li><li>Dolor en un punto concreto del hueso (sospecha de fractura por estrés).</li></ul><p class="small">Esta guía es formativa y no sustituye la valoración de un profesional sanitario.</p></div>
+          </div>
+          <div class="box" style="margin-top:12px"><h4>Volver a entrenar sin recaer</h4>Vuelve cuando camines y hagas los gestos básicos sin dolor (semáforo verde). Empieza al 50 % del volumen que hacías y súbelo un 10-20 % por semana. Mientras tanto, mantén la forma con lo que no duele: si es el tobillo, natación y fuerza de tren superior; si es el hombro, carrera y piernas.</div>
         </div>
       </section>
 
@@ -377,65 +523,173 @@ function paceCard(pp){
     '</tbody></table></div>'+
     '<div class="box ok"><h4>Tu objetivo</h4>Correr el 2.000 m en <b>'+mmss(tgt)+'</b> es ir holgado para tu caso: necesitas un ritmo de <b>'+mmss(tgtKm)+' /km</b>. Baja los tiempos de series poco a poco hasta rondar ese ritmo.</div></div>';
 }
-function rolesDe(pp){
-  const list=[];
-  for(const k in MIN){const d=MIN[k],v=pp.marks[k];if(v==null||isNaN(v))continue;
-    const ok=d.dir==='min'?v>=d[pp.sexo][pp.via]:v<=d[pp.sexo][pp.via];
-    const p=BAR[k]?baremoPts(k,v,pp.sexo,pp.band):50;list.push({k,ok,p});}
-  const order=[...list].sort((a,b)=>a.p-b.p).map(x=>x.k);
-  const bottom=new Set(order.slice(0,2));
-  const roles={};list.forEach(x=>{roles[x.k]=(!x.ok||bottom.has(x.k))?'mej':'man';});
-  return {roles,order};
-}
-function getPaces(pp){const r=pp.marks&&pp.marks.res;if(!r)return null;const km=r/2;let tgt=pp.sexo==='H'?510:600;if(r<=tgt)tgt=r-30;return{p1000:mmss(km),p400:mmss((km-8)*0.4),tempo:mmss(km+25),tgtKm:mmss(tgt/2)};}
+/* ===== Generador PERSONALIZADO del bloque de 6 semanas (todo sale de tus marcas) ===== */
+const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const FASES=['Adaptación','Construcción','Construcción +','Carga máxima','Específico (ritmo de prueba)','Descarga + TEST'];
+const FASE_TXT=['Aprender la técnica y crear base. Volumen moderado, intensidad cómoda (RPE 6/10).',
+ 'Sube el volumen de las pruebas prioritarias. Primeras series a ritmo exigente (RPE 7).',
+ 'Más volumen y algo más de intensidad. Empiezas a acercarte a tu objetivo (RPE 7-8).',
+ 'Semana más dura del bloque: máximo volumen e intensidad. Simulacros cronometrados (RPE 8-9).',
+ 'Menos volumen, más calidad: todo a ritmo de prueba para fijar sensaciones (RPE 8).',
+ 'Descarga: baja el volumen un 50 % para llegar fresco y haz el TEST completo el sábado.'];
+const PROG=[0.15,0.35,0.55,0.75,0.95,1];
 function addDays(iso,n){const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return d;}
 function fechaES(d){return d.toLocaleDateString('es-ES');}
-function ses(k,role,w,P){
-  if(role==='man')return {pot:'3 series cómodas al 70% del máximo',pla:'plancha 3×40 s + core 8 min',res:'tirada continua 25-30 min a ritmo cómodo',agi:'técnica del circuito 4× + propiocepción de tobillo',nat:'6×50 m suave, cuidando la técnica'}[k];
-  const mej={
-   pot:['4× al 60% del máx, descanso 90 s (técnica)','5× al 65%','5× al 70% + 1 serie cerca del fallo','formato test: máximas en 2 min + 4× densidad (desc. 30 s)','explosivas 5×6 + 1 serie máxima','descarga: 3× suaves — TEST esta semana'],
-   pla:['3×30 s','3×40 s','4×45 s','4×60 s + anti-rotación','plancha con peso 3×45 s','2×30 s — TEST'],
-   res:P?['25-30 min continuo suave + 4 rectas','6×400 m a '+P.p400+' (rec. 90 s)','5×1000 m a '+P.p1000+' (rec. 2-3 min)','tempo 20 min a '+P.tempo+'/km + 4×200','2.000 m a ritmo objetivo '+P.tgtKm+'/km + 4×200','descarga: 20 min suave — TEST 2.000 m']
-        :['25-30 min continuo suave + 4 rectas','6×400 m a ritmo exigente (rec. 90 s)','5×1000 m a ritmo de prueba (rec. 2-3 min)','tempo 20 min + 4×200','2.000 m a ritmo objetivo + 4×200','descarga: 20 min suave — TEST 2.000 m'],
-   agi:['técnica del circuito a media velocidad + 6×20 m','circuito 6× cronometrado + 6×30 m','8× circuito buscando marca + salidas','velocidad 8×30 m + circuito a tope','simulación del circuito cronometrada','descarga técnica — TEST'],
-   nat:['8×25 m técnica','8×50 m (desc. 45 s)','6×50 m a ritmo + técnica','10×50 m','50 m a tope + 4×50 técnica','descarga — TEST 50 m']};
-  return mej[k][w-1];
+function rr(x){return Math.max(1,Math.round(x));}
+function t5(sec){sec=Math.max(10,Math.round(sec/5)*5);return sec<60?sec+'″':Math.floor(sec/60)+'′'+String(sec%60).padStart(2,'0')+'″';}
+function s1(x){return (Math.round(x*10)/10).toFixed(1).replace('.',',')+'″';}
+function fmtGoal(x,v){return fmt(x.unit==='dec'?Math.round(v*10)/10:Math.round(v),x.unit);}
+
+/* Analiza cada prueba: marca, apto, puntos, objetivo realista del bloque y prioridad */
+function analisis(pp){
+  const S=pp.sexo,V=pp.via,B=pp.band,lvl=pp.nv.lvl,A={};
+  for(const k in MIN){const d=MIN[k],v=pp.marks[k];if(v==null||isNaN(v))continue;
+    const apto=d[S][V],ok=d.dir==='min'?v>=apto:v<=apto,pts=BAR[k]?baremoPts(k,v,S,B):null;
+    let gain;
+    if(k==='pot')gain=Math.max(3,Math.round(v*(v<20?0.30:v<35?0.20:v<50?0.14:0.10)));
+    if(k==='pla')gain=Math.max(10,Math.round(v*(v<90?0.30:v<180?0.20:0.12)));
+    if(k==='res')gain=Math.max(8,Math.round(v*(lvl<=1?0.055:lvl===2?0.040:0.028)));
+    if(k==='agi')gain=v>15.5?0.6:v>14.5?0.45:v>13.5?0.3:0.2;
+    if(k==='nat')gain=Math.max(2,Math.round(v*(v>70?0.07:0.045)));
+    let goal=d.dir==='min'?v+gain:v-gain;
+    if(!ok){const m={pot:2,pla:10,res:12,agi:0.3,nat:2}[k],safe=d.dir==='min'?apto+m:apto-m;goal=d.dir==='min'?Math.max(goal,safe):Math.min(goal,safe);}
+    if(k==='agi')goal=Math.round(goal*10)/10;else goal=Math.round(goal);
+    const gpts=BAR[k]?baremoPts(k,goal,S,B):null;
+    A[k]={k,v,apto,ok,pts,goal,gpts,def:(pts==null?45:100-pts)+(ok?0:80),name:d.name,unit:d.unit,dir:d.dir};}
+  const ord=Object.values(A).sort((a,b)=>b.def-a.def);
+  ord.forEach((x,i)=>{x.rol=(!x.ok||i<2)?'pri':(i<3?'des':'man');});
+  return {A,ord};
 }
-function semana(w,roles,order,P,lvl){
-  const days=[];
-  days.push(['Fuerza','Flexiones — '+ses('pot',roles.pot,w,P)+'. Plancha — '+ses('pla',roles.pla,w,P)+'. '+((roles.pot==='mej'||roles.pla==='mej')?'<b>Énfasis</b>':'Mantenimiento')]);
-  days.push(['Carrera',ses('res',roles.res,w,P)+(roles.res==='mej'?' · <b>prioridad</b>':'')]);
-  days.push(['Agilidad / Nat.','Agilidad — '+ses('agi',roles.agi,w,P)+'. Natación — '+ses('nat',roles.nat,w,P)]);
-  const weak=order[0];
-  if(roles[weak]==='mej')days.push(['Refuerzo','Sesión extra de <b>'+MIN[weak].name+'</b> (tu prueba más floja): '+ses(weak,'mej',w,P)]);
-  if(lvl>=2){const weak2=order[1];days.push(['Extra',roles[weak2]==='mej'?('Trabajo de <b>'+MIN[weak2].name+'</b>: '+ses(weak2,'mej',Math.max(1,w-1),P)):'Carrera suave 30-35 min + core']);}
-  return days;
+function tgtW(x,w){const v=x.v+(x.goal-x.v)*PROG[w-1];return x.unit==='dec'?Math.round(v*10)/10:Math.round(v);}
+
+/* ---- Prescripciones con números reales ---- */
+function pPot(x,w,i){const M=x.v,r=f=>rr(M*f);
+  const reg=M<12?' <i>(si no completas la repetición, haz esas series con las manos en un banco)</i>':'';
+  if(x.rol==='man'&&w<6)return (w%2?'3×':'4×')+r(.42+.03*w)+' flexiones (desc. 90″), técnica perfecta';
+  const T=[
+   ['5×'+r(.45)+' (desc. 90″)'+reg,'Negativas 4×'+(M<15?5:6)+' bajando en 4″ + 3×'+r(.4),'Engrase: 4 mini-series de '+r(.3)+' repartidas en el día'],
+   ['5×'+r(.5)+' (desc. 75″)','Escalera 2-4-6… hasta '+rr(M*.3)+' y vuelta a bajar (20″ entre peldaños)','Engrase: 5 mini-series de '+r(.35)],
+   ['6×'+r(.55)+' (desc. 60″) + 1 serie al fallo técnico','Densidad: 10′ haciendo '+r(.3)+' rep al inicio de cada minuto','Con mochila de 5-8 kg: 4×'+r(.35)],
+   ['SIMULACRO 2′ — objetivo '+tgtW(x,4)+' rep + 4×'+r(.4)+' (desc. 30″)','Pirámide 1-2-3…'+Math.min(10,rr(M*.25))+'…3-2-1 (desc. 15″)','Engrase: 5 mini-series de '+r(.4)],
+   ['Simulacro 2′ con ritmo de prueba: '+Math.round(x.goal*.55)+' rep el 1.er minuto y '+(x.goal-Math.round(x.goal*.55))+' el 2.º','4×'+r(.45)+' explosivas (desc. 90″)','Engrase suave: 3 mini-series de '+r(.3)],
+   ['Descarga: 3×'+r(.4)+' fáciles (no hagas flexiones las 48 h antes del test)','',''] ];
+  return T[w-1][i]||T[w-1][0];}
+function pPla(x,w,i){const T0=x.v;
+  if(x.rol==='man'&&w<6)return 'plancha 3×'+t5(T0*(.4+.04*w))+' (desc. 45″)'+(w%2?'':' + lateral 2×'+t5(Math.min(40,T0*.2))+'/lado');
+  const T=[
+   ['4×'+t5(T0*.4)+' (desc. 45″)','plancha lateral 3×'+t5(Math.min(40,T0*.2))+' por lado','dead bug 3×12'],
+   ['4×'+t5(T0*.5)+' + lateral 3×'+t5(Math.min(45,T0*.22))+'/lado','plancha RKC (máxima tensión) 6×10″','bird-dog 3×10/lado'],
+   ['3×'+t5(T0*.6)+' (desc. 60″) + dead bug 3×12','plancha con toque de hombro 3×20','lateral 3×'+t5(Math.min(50,T0*.25))+'/lado'],
+   ['2×'+t5(T0*.75)+' (desc. 2′) + anti-rotación 3×20','plancha con brazo extendido 4×'+t5(T0*.3),'hollow hold 4×20″'],
+   ['1×'+t5(T0*.9)+' a ritmo de prueba + 2×'+t5(T0*.4),'plancha RKC 6×10″','lateral 2×'+t5(Math.min(45,T0*.2))+'/lado'],
+   ['1×'+t5(T0*.5)+' suave (nada de core las 48 h antes del test)','',''] ];
+  return T[w-1][i]||T[w-1][0];}
+function pRes(x,w,i,lvl){const cur=x.v/2,gk=x.goal/2,tk=cur+(gk-cur)*PROG[w-1];
+  const easy=cur+80,p400=(tk-6)*.4,p1000=tk+2,p500=tk*.5,p200=(tk-12)*.2,tempo=tk+22,n=lvl>=2?2:0;
+  if(x.rol==='man'&&w<6)return (w%2?'Rodaje '+(25+5*lvl+2*w)+'′ a '+mmss(easy)+'/km + '+(4+w)+'×200 m a '+mmss(p200)+' (rec. 1′)':(3+Math.floor(w/2))+'×1.000 m a '+mmss(p1000)+' (rec. 2′30″) + 10′ suaves');
+  const T=[
+   [(6+n)+'×400 m a '+mmss(p400)+' (rec. 1′30″ al trote)','Rodaje '+(25+5*lvl)+'′ a '+mmss(easy)+'/km + 4 rectas de 80 m','3×1.000 m a '+mmss(p1000)+' (rec. 3′)'],
+   [(8+n)+'×400 m a '+mmss(p400)+' (rec. 1′30″)','4×1.000 m a '+mmss(p1000)+' (rec. 2′30″)','Rodaje '+(28+5*lvl)+'′ a '+mmss(easy)+'/km + 6 rectas'],
+   ['5×1.000 m a '+mmss(p1000)+' (rec. 2′)','Tempo '+(12+2*lvl)+'′ continuo a '+mmss(tempo)+'/km','Rodaje '+(30+5*lvl)+'′ progresivo: último tercio a '+mmss(tempo)+'/km'],
+   ['2×(4×500 m a '+mmss(p500)+', rec. 1′) — 3′ entre bloques','Tempo '+(15+2*lvl)+'′ a '+mmss(tempo)+'/km',''+(6+n)+'×1.000 m a '+mmss(p1000)+' (rec. 2′)'],
+   ['2×1.000 m a ritmo objetivo '+mmss(gk)+'/km (rec. 3′) + 4×200 m a '+mmss(p200),'Ensayo: 1.200 m a '+mmss(gk)+'/km','Rodaje 20′ suave + 4 rectas'],
+   ['Descarga: 20′ suave + 4×100 m progresivos','',''] ];
+  return T[w-1][i]||T[w-1][0];}
+function pAgi(x,w,i){const A0=x.v;
+  if(x.rol==='man'&&w<6)return (3+Math.ceil(w/2))+' pasadas del circuito al 90 % + '+(3+w)+'×20 m (rec. 2′)';
+  const T=[
+   ['Técnica del circuito al 70 %: 6 pasadas (rec. 2′) + 6×10 m de salida','Apoyos y giros: 4×(slalom de 6 conos) + skipping 4×15 m'],
+   ['6 pasadas al 85 % — objetivo < '+s1(A0+.2)+' (rec. 2′) + 6×20 m','Pliometría: 3×8 saltos laterales + 3×6 saltos al cajón'],
+   ['8 pasadas buscando '+s1(tgtW(x,3))+' (rec. 2′30″) + 3×8 saltos laterales','Cambios de dirección 6×(5-10-5 m) a tope'],
+   ['Velocidad 8×30 m (rec. 2′) + 4 pasadas del circuito a tope','Simulacro: 3 pasadas cronometradas (rec. 3′)'],
+   ['SIMULACRO cronometrado 4× — objetivo '+s1(x.goal)+' (rec. 3′)','6×10 m de salida + 2 pasadas técnicas'],
+   ['2 pasadas técnicas suaves','']];
+  return T[w-1][i]||T[w-1][0];}
+function pNat(x,w,i){const N=x.v,G=x.goal;
+  if(x.rol==='man'&&w<6)return (4+w)+'×50 m a '+mmss(N+10-w)+' cuidando la técnica (desc. 45″)';
+  const T=[
+   ['8×25 m técnica de crol (respira cada 3 brazadas, desc. 30″) + 4×50 m suaves','6×25 m patada con tabla + 4×50 m suaves'],
+   ['6×50 m a '+mmss(N+8)+' (desc. 45″) + 4×25 m patada','10×25 m a '+(Math.round(G/2)+3)+'″ (desc. 30″)'],
+   ['8×25 m a '+(Math.round(G/2)+1)+'″ (desc. 40″) + 4×50 m a '+mmss(N+5),'4×50 m a '+mmss(N+4)+' + 6 salidas y virajes'],
+   ['4×50 m a '+mmss(N+3)+' (desc. 1′30″) + 6 salidas y virajes','8×25 m a '+Math.round(G/2)+'″ (desc. 45″)'],
+   ['2×50 m a ritmo objetivo '+mmss(G)+' (desc. 3′) + 4×25 m sprint','4×50 m técnicos + 2×25 m sprint'],
+   ['300-400 m suaves de técnica','']];
+  return T[w-1][i]||T[w-1][0];}
+
+function sesionesSemana(w,an,lvl){
+  const A=an.A,F=lvl===0?{pri:2,des:1,man:1}:{pri:3,des:2,man:1};
+  const fq=k=>A[k]?(w===6?1:F[A[k].rol]):0;
+  const out=[];
+  const nf=Math.max(fq('pot'),fq('pla'));
+  for(let i=0;i<nf;i++){const p=[];
+    if(A.pot&&i<fq('pot'))p.push('<b>Flexiones:</b> '+pPot(A.pot,w,i));
+    if(A.pla&&i<fq('pla'))p.push('<b>Plancha:</b> '+pPla(A.pla,w,i));
+    if(p.length)out.push({t:'Fuerza',txt:p.join('<br>')});}
+  for(let i=0;i<fq('res');i++)out.push({t:'Carrera',txt:pRes(A.res,w,i,lvl)});
+  for(let i=0;i<fq('agi');i++)out.push({t:'Agilidad',txt:pAgi(A.agi,w,i)});
+  for(let i=0;i<fq('nat');i++)out.push({t:'Natación',txt:pNat(A.nat,w,i)});
+  return out;
 }
-const FASES=['Adaptación','Construcción','Construcción +','Carga','Específico (ritmo de prueba)','Descarga + TEST'];
+function semanaPlan(w,an,lvl){
+  let ses=sesionesSemana(w,an,lvl);
+  const D=w===6?4:[4,5,5,6][lvl];
+  const slots={4:[0,1,3,5],5:[0,1,2,4,5],6:[0,1,2,3,4,5]}[D];
+  while(ses.length>D){const fi=ses.findIndex(s=>s.t==='Fuerza');
+    const host=ses.findIndex((s,j)=>j!==fi&&(s.t==='Carrera'||s.t==='Agilidad')&&!s.merged);
+    if(fi<0||host<0){const a=ses.pop();let h=-1;ses.forEach((x,j)=>{if(x.t.split(' ')[0]===a.t.split(' ')[0]||x.t.indexOf(a.t)>=0)return;if(h<0||(x.n||0)<(ses[h].n||0))h=j;});if(h<0)h=0;ses[h].txt+='<br><span class="small">+ en la misma sesión:</span><br><b>'+a.t+':</b> '+a.txt;ses[h].t+=' + '+a.t;ses[h].n=(ses[h].n||0)+1;continue;}
+    ses[host].txt+='<br><span class="small">+ al terminar, fuerza:</span><br>'+ses[fi].txt;ses[host].t+=' + Fuerza';ses[host].merged=true;ses[host].n=(ses[host].n||0)+1;ses.splice(fi,1);}
+  const q={};ses.forEach(s=>{const b=s.t.split(' ')[0];(q[b]=q[b]||[]).push(s);});
+  const order=[];const types=['Carrera','Fuerza','Agilidad','Natación'];
+  while(order.length<ses.length)types.forEach(t=>{if(q[t]&&q[t].length)order.push(q[t].shift());});
+  const plan=DIAS.map(d=>({d,t:'Descanso',txt:'Descanso activo: 20-30′ de paseo + 10′ de movilidad (ver Prevención de lesiones).'}));
+  plan[6].txt='Descanso total. Duerme 8 h: hoy es cuando el cuerpo asimila la semana.';
+  order.forEach((s,i)=>{plan[slots[i]]={d:DIAS[slots[i]],t:s.t,txt:s.txt};});
+  if(w===6){plan[5]={d:'Sábado',t:'TEST',txt:'<b>TEST de las 5 pruebas</b> con calentamiento de 15′. Orden recomendado: agilidad → flexiones → plancha → 2.000 m (natación otro día si te viene mejor). Apunta las marcas y vuelve a <b>Punto de partida</b> para generar el siguiente bloque.'};plan[4]={d:'Viernes',t:'Descanso',txt:'Descanso total antes del test.'};}
+  return plan;
+}
+function objetivosTabla(an){
+  return '<div style="overflow-x:auto"><table><thead><tr><th class="l">Prueba</th><th>Hoy</th><th>Apto</th><th>Objetivo 6 sem.</th><th>Puntos</th><th class="l">Prioridad</th></tr></thead><tbody>'+
+   Object.values(an.A).map(x=>'<tr><td class="l">'+x.name+'</td><td>'+fmt(x.v,x.unit)+'</td><td>'+(x.dir==='min'?'≥ ':'≤ ')+fmt(x.apto,x.unit)+'</td><td><b>'+fmtGoal(x,x.goal)+'</b></td><td>'+(x.pts==null?'—':x.pts+' → <b>'+x.gpts+'</b>')+'</td><td class="l">'+
+   ({pri:'<span class="tag-no">ALTA</span> 3 sesiones/sem.',des:'<span class="ptbadge">MEDIA</span> 2/sem.',man:'<span class="tag-ok">MANTENER</span> 1/sem.'}[x.rol])+(x.ok?'':' · <b>aún no apto</b>')+'</td></tr>').join('')+
+   '</tbody></table></div>';
+}
+function progresionTabla(an){const xs=Object.values(an.A);
+  return '<div style="overflow-x:auto"><table><thead><tr><th>Sem.</th><th class="l">Fase</th>'+xs.map(x=>'<th>'+x.name+'</th>').join('')+'</tr></thead><tbody>'+
+   FASES.map((f,i)=>'<tr><td>'+(i+1)+'</td><td class="l">'+f+'</td>'+xs.map(x=>'<td>'+(i===5?'<b>TEST</b>':fmtGoal(x,tgtW(x,i+1)))+'</td>').join('')+'</tr>').join('')+
+   '</tbody></table></div><p class="small" style="margin-top:6px">Marca orientativa que deberías poder hacer al final de cada semana. Si la superas antes, ¡vas por delante!</p>';
+}
+function ritmosCard(an,lvl){const x=an.A.res;if(!x)return '';const cur=x.v/2,gk=x.goal/2;
+  return '<div class="card"><h2>🏃 Tus ritmos de carrera</h2><p class="lead">Calculados desde tu 2.000 m actual ('+mmss(x.v)+') y tu objetivo del bloque ('+mmss(x.goal)+').</p>'+
+  '<div style="overflow-x:auto"><table><thead><tr><th class="l">Tipo de trabajo</th><th>Semana 1</th><th>Semana 5</th><th class="l">Para qué sirve</th></tr></thead><tbody>'+
+  [['Rodaje suave (/km)',w=>cur+80,'base aeróbica y recuperación'],['Tempo / umbral (/km)',w=>cur+(gk-cur)*PROG[w-1]+22,'aguantar ritmo alto más tiempo'],['Series de 1.000 m',w=>cur+(gk-cur)*PROG[w-1]+2,'subir tu techo aeróbico (VO₂)'],['Series de 400 m',w=>(cur+(gk-cur)*PROG[w-1]-6)*.4,'velocidad y zancada'],['Ritmo de prueba (/km)',w=>cur+(gk-cur)*PROG[w-1],'el ritmo que llevarás el día del test']]
+   .map(r=>'<tr><td class="l">'+r[0]+'</td><td>'+mmss(r[1](1))+'</td><td><b>'+mmss(r[1](5))+'</b></td><td class="l">'+r[2]+'</td></tr>').join('')+
+  '</tbody></table></div></div>';
+}
+
 function pintarEntreno(){
   const pp=read('ef_pp',null);
   if(!pp||!pp.nv){
     g('entreno-body').innerHTML='<div class="card"><h2>Tu bloque de 6 semanas</h2><p class="lead">Para generar tu bloque de entrenamiento, primero haz tu <b>Punto de partida</b> con las marcas de tu último test.</p><button class="btn primary" onclick="nav(\'inicio\')">Ir a Punto de partida</button></div>';
     return;
   }
-  const nv=pp.nv,R=rolesDe(pp),roles=R.roles,P=getPaces(pp);
-  const mej=Object.keys(roles).filter(k=>roles[k]==='mej').map(k=>MIN[k].name);
-  const man=Object.keys(roles).filter(k=>roles[k]==='man').map(k=>MIN[k].name);
-  const start=pp.fecha||new Date().toISOString().slice(0,10);
-  const testD=addDays(start,42);
+  const nv=pp.nv,lvl=nv.lvl,an=analisis(pp);
+  const start=pp.fecha||new Date().toISOString().slice(0,10),testD=addDays(start,40);
+  const pri=an.ord.filter(x=>x.rol==='pri').map(x=>x.name),man=an.ord.filter(x=>x.rol!=='pri').map(x=>x.name);
+  const dias=[4,5,5,6][lvl];
   let html='<div class="card"><h2>Tu bloque de entrenamiento · 6 semanas</h2>'+
-    '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 8px"><span class="levelbadge lvl-'+nv.lvl+'">Nivel '+LVL[nv.lvl]+'</span><span class="small">media de baremo '+nv.avg+'/100 · apto en '+nv.apt+'/'+nv.tot+'</span></div>'+
-    '<div class="grid2"><div class="box ok"><h4>Enfoque de este bloque</h4><b>Mejorar:</b> '+(mej.join(', ')||'—')+'. <b>Mantener:</b> '+(man.join(', ')||'—')+'.<br>El plan carga las pruebas a mejorar (más volumen y calidad) y deja las demás en mantenimiento, en función de tus marcas del Punto de partida.</div>'+
-    '<div class="box warn"><h4>Cómo funciona el ciclo</h4>Haz estas <b>6 semanas</b> en orden. Al terminar, repite el <b>test completo de las 5 pruebas</b> (a partir del <b>'+fechaES(testD)+'</b>) y vuelve a <b>Punto de partida</b> con las marcas nuevas: se generará automáticamente el <b>siguiente bloque de 6 semanas</b>, recalculado sobre tu nueva forma.<br><button class="btn primary" style="margin-top:9px" onclick="nav(\'inicio\')">Ya hice el test → actualizar Punto de partida</button></div></div>'+
-    '<h3>Progresión del bloque</h3><div style="overflow-x:auto"><table><thead><tr><th>Sem.</th><th class="l">Fase</th><th class="l">Qué cambia</th></tr></thead><tbody>'+
-    FASES.map((f,i)=>'<tr><td>'+(i+1)+'</td><td class="l">'+f+'</td><td class="l">'+(i<5?'Sube un poco la carga sobre la semana anterior en las pruebas a mejorar':'Baja el volumen y haz el test de las 5 pruebas al final')+'</td></tr>').join('')+
-    '</tbody></table></div></div>';
-  html+='<div class="card"><h2>Semana a semana</h2><p class="lead small">Toca cada semana para desplegarla.</p><div class="weekgrid">';
-  for(let w=1;w<=6;w++){const days=semana(w,roles,R.order,P,nv.lvl);
-    html+='<div class="week'+(w===1?' open':'')+'"><div class="weekhead"><b>Semana '+w+' · '+FASES[w-1]+'</b><span class="small">'+days.length+' sesiones</span></div><div class="weekbody">'+
-      days.map(d=>'<p style="margin:6px 0"><span class="daytag">'+d[0]+'</span>'+d[1]+'</p>').join('')+'</div></div>';}
+    '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 8px"><span class="levelbadge lvl-'+lvl+'">Nivel '+LVL[lvl]+'</span><span class="small">media de baremo '+nv.avg+'/100 · apto en '+nv.apt+'/'+nv.tot+' · '+dias+' días de entrenamiento por semana</span></div>'+
+    '<div class="grid2"><div class="box ok"><h4>Enfoque de tu bloque</h4><b>Prioridad alta:</b> '+(pri.join(', ')||'—')+'.<br><b>Desarrollo / mantenimiento:</b> '+(man.join(', ')||'—')+'.<br>Todas las cargas (repeticiones, segundos, ritmos y tiempos objetivo) están calculadas con <b>tus marcas</b>. Si cambias tu Punto de partida, el plan entero se recalcula.</div>'+
+    '<div class="box warn"><h4>Cómo funciona el ciclo</h4>Haz las <b>6 semanas</b> en orden. El <b>TEST</b> es el sábado de la semana 6 (<b>'+fechaES(testD)+'</b>). Con las marcas nuevas vuelve a <b>Punto de partida</b> y se genera automáticamente el <b>siguiente bloque</b>, recalculado sobre tu nueva forma.<br><button class="btn primary" style="margin-top:9px" onclick="nav(\'inicio\')">Ya hice el test → actualizar Punto de partida</button></div></div>'+
+    '<h3>Tus objetivos para este bloque</h3>'+objetivosTabla(an)+
+    '<h3>Progresión semana a semana</h3>'+progresionTabla(an)+
+    '<div class="box"><h4>Reglas de oro</h4><ul><li><b>Calienta siempre 10-15′</b> (rutina en Prevención de lesiones) y termina con 5-10′ de vuelta a la calma.</li><li>Las series deben salir <b>técnicamente perfectas</b>: si la técnica se rompe, para la serie.</li><li>Si una sesión no sale (cansancio, dolor, mala noche), <b>no la recuperes al día siguiente</b>: sigue el plan.</li><li>Dolor articular o agudo = para y consulta (ver señales de alarma en Prevención).</li></ul></div></div>';
+  html+='<div class="card"><h2>Semana a semana</h2><p class="lead small">Tu plan completo, día por día. Las cifras son las tuyas: cámbialas solo si actualizas tu Punto de partida.</p><div class="weekgrid">';
+  for(let w=1;w<=6;w++){const plan=semanaPlan(w,an,lvl);const nses=plan.filter(p=>p.t!=='Descanso').length;
+    html+='<div class="week open"><div class="weekhead"><b>Semana '+w+' · '+FASES[w-1]+'</b><span class="small">'+nses+' sesiones</span></div><div class="weekbody">'+
+      '<p class="small" style="margin:6px 0 8px">'+FASE_TXT[w-1]+'</p>'+
+      plan.map(p=>'<div class="dayrow'+(p.t==='Descanso'?' rest':'')+'"><span class="daytag">'+p.d.slice(0,3)+'</span><div><b>'+p.t+'</b><br>'+p.txt+'</div></div>').join('')+'</div></div>';}
   html+='</div></div>';
-  html+=paceCard(pp);
+  html+=ritmosCard(an,lvl);
   html+='<div class="card"><h2>📈 Registro de marcas</h2><p class="lead">Apunta tus marcas durante el bloque y mira tu progreso. Se guarda en este dispositivo.</p>'+
     '<div class="form"><div class="field"><label>Fecha</label><input id="t-fecha" type="date"></div><div class="field"><label>Flexiones</label><input id="t-pot" inputmode="numeric" placeholder="reps"></div><div class="field"><label>Plancha</label><input id="t-pla" placeholder="2:10"></div><div class="field"><label>2.000 m</label><input id="t-res" placeholder="9:40"></div><div class="field"><label>Agilidad</label><input id="t-agi" placeholder="14,8"></div><div class="field"><label>Natación</label><input id="t-nat" placeholder="0:59"></div></div>'+
     '<div style="margin-top:11px"><button class="btn primary" id="t-add">Guardar marca</button></div><div id="t-list" style="margin-top:12px"></div></div>';
@@ -444,6 +698,7 @@ function pintarEntreno(){
   g('t-fecha').value=new Date().toISOString().slice(0,10);
   g('t-add').onclick=addLog;pintarLog();
 }
+
 function addLog(){const r={fecha:g('t-fecha').value||new Date().toISOString().slice(0,10),pot:g('t-pot').value.trim(),pla:g('t-pla').value.trim(),res:g('t-res').value.trim(),agi:g('t-agi').value.trim(),nat:g('t-nat').value.trim()};if(!r.pot&&!r.pla&&!r.res&&!r.agi&&!r.nat)return;const a=read('ef_log',[]);a.push(r);a.sort((x,y)=>x.fecha<y.fecha?-1:1);store('ef_log',a);['t-pot','t-pla','t-res','t-agi','t-nat'].forEach(id=>g(id).value='');pintarLog();}
 function pintarLog(){const a=read('ef_log',[]);if(!g('t-list'))return;if(!a.length){g('t-list').innerHTML='<p class="small">Aún no has guardado marcas.</p>';return;}let h='<div style="overflow-x:auto"><table><thead><tr><th>Fecha</th><th>Flex</th><th>Plancha</th><th>2.000 m</th><th>Agil</th><th>Natac</th><th></th></tr></thead><tbody>';a.forEach((r,i)=>{h+='<tr><td>'+r.fecha+'</td><td>'+(r.pot||'—')+'</td><td>'+(r.pla||'—')+'</td><td>'+(r.res||'—')+'</td><td>'+(r.agi||'—')+'</td><td>'+(r.nat||'—')+'</td><td><button class="btn" data-del="'+i+'" style="padding:2px 7px">✕</button></td></tr>';});h+='</tbody></table></div>';g('t-list').innerHTML=h;document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const a=read('ef_log',[]);a.splice(+b.getAttribute('data-del'),1);store('ef_log',a);pintarLog();});}
 
@@ -515,6 +770,57 @@ g('calc').onclick=calc;g('clear').onclick=()=>{Object.values(IN).forEach(id=>g(i
 /* Nutrición: integrada con la app Cesta (iframe) */
 pintarFichas();hookCesta();
 if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
+
+/* ===== Vídeos de Prevención (verificados, se pueden ver dentro de la página) ===== */
+const PVID={
+'bUTHaOrQ85Y':['9 ejercicios de calentamiento para antes de correr','RunFitners'],
+'yWegugW_v4c':['Movilidad dinámica antes de correr (5 min)','OptimaSport Preparación Física'],
+'bQvaiYYNiXc':['Cómo calentar bien antes de correr (5 min)','Javier Rosado López'],
+'2coEG3_7LT0':['Calentamiento de brazos y tronco antes de nadar','SIKANA Español'],
+'4eNHlJKEQME':['Vuelta a la calma en 4 minutos','Valentinafitigym'],
+'oCKgejPEB2I':['Sesión completa de vuelta a la calma','Entrenador personal'],
+'_UooaCZz4pY':['Estiramientos después de correr','Vitalrunners'],
+'r_6-CDPESz8':['Estiramientos tren superior tras la fuerza','Europa Sport Nutrition'],
+'w9_hx_ixW-s':['Apertura de pecho y hombros','Apetito del alma yoga'],
+'PVd7vWbi3-g':['Movilidad de cadera en 10 minutos','Nachogst'],
+'1eRJY4hG960':['CARs de cadera (10 min)','Mónica Garnica'],
+'C9bMT1yxzx4':['Seis movimientos de hombro para nadadores','Quelonios Natación'],
+'PWQRPQCxdLE':['Movilidad de hombro para nadadores','1RROMPIBLE'],
+'3cYRVuG8JCs':['Manguito rotador: rutina con banda','Ruperti fisioterapia'],
+'pbSC_Qllo9k':['¿Dolor de muñeca al hacer flexiones?','FisioDual'],
+'Kz_pVWfk460':['McGill Big 3: técnica correcta','Lorena Pazzi Fitness'],
+'QH-7aIXPUtI':['Progresión de los 3 grandes de McGill','Movimiento Eficiente'],
+'IHHsLg0ZsXY':['3 ejercicios para la periostitis tibial','Javier Navarro Fisioterapia'],
+'7qelluia-5Y':['Evitar y tratar la periostitis tibial','Andy Vital 360'],
+'9rN7yqC3Y2k':['Automasaje para la periostitis tibial','FisioDual'],
+'ne8tnmjFPiQ':['Fortalecer el tendón de Aquiles','Trigloberos'],
+'fWJm7kd8tZA':['5 ejercicios para gemelo y sóleo','OptimaSport Preparación Física'],
+'2nc8r_jkmq0':['Ejercicios para la cintilla iliotibial','OptimaSport Preparación Física'],
+'keagmy-Sczg':['Tendinitis de la cintilla iliotibial','FisioDual'],
+'tgfD76klCJg':['Masaje de la cintilla iliotibial','Marcos Sacristán · Fisioterapia'],
+'PdVkAkQOllg':['Automasaje de la planta del pie con pelota','FisioOnline'],
+'zesnQ1v5wSA':['Fascia plantar con bola de lacrosse','El Ríos'],
+'RMdL-XZ8qo8':['Propiocepción a una pierna','Arte Fisioterapia'],
+'mz6FiTN-Nls':['Ejercicios para el esguince de tobillo','FisioLAR'],
+'dBF0m_7tB0E':['Tutorial de curl nórdico','César Training'],
+'Q1UEwuw5kJI':['4 ejercicios clave para nadadores','SwimCoach Erick Martin'],
+'WsAw5__Kogw':['Rutina de foam roller para corredores','Carlos Rojo Running'],
+'5jIHTaIorOg':['Foam roller para descargar las piernas','CuídatePlus'],
+'foaT8ihlApU':['Foam roller para espalda y brazos','Monkey Cooker'],
+'eF4ZjC6EBuw':['Cómo usar una pistola de masaje','CuídatePlus'],
+'cDIRGq97YZ4':['Pistola de masaje en gemelos y sóleo','Clínicas H3 fisioterapia'],
+'sE5qldxceLg':['Respiración 4-7-8 para dormir','Relajación Total'],
+'a4LxzATy-4Y':['Técnica de respiración relajante 4-7-8','Comfama'],
+'MfcqM_PlYrI':['Yoga y relajación para deportistas (20 min)','YogaFit by EC'],
+'rjdTh1_8L6o':['Yoga para corredores','Xuan Lan Yoga']};
+function pintarVideosPrev(){
+  document.querySelectorAll('.vlist[data-ids]').forEach(box=>{
+    box.innerHTML=box.dataset.ids.split(',').filter(id=>PVID[id]).map(id=>{const v=PVID[id];
+      return '<div class="vc"><div class="th" data-yt="'+id+'" role="button" aria-label="Reproducir: '+v[0]+'" style="background-image:url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)"></div><div class="vi"><b>'+v[0]+'</b>'+v[1]+' · <a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">abrir en YouTube ↗</a></div></div>';}).join('');});
+  document.querySelectorAll('.vc .th').forEach(t=>t.onclick=()=>{const id=t.dataset.yt;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=PVID[id][0];t.replaceWith(f);});
+  document.querySelectorAll('a[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById(a.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});
+}
+pintarVideosPrev();
 </script>
 </body>
 </html>
