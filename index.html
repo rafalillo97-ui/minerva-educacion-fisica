@@ -21,7 +21,7 @@
   .brand .logo img{width:100%;height:100%;object-fit:cover}
   .brand b{color:#fff;font-weight:800;font-size:14.5px;letter-spacing:.3px;display:block;line-height:1.1}
   .brand small{color:var(--navtext);font-size:11.5px}
-  .back{display:flex;align-items:center;gap:8px;background:#e9edf2;color:var(--nav);border:0;border-radius:9px;padding:9px 12px;font-weight:600;font-size:13.5px;cursor:pointer;margin:2px 4px 10px;font-family:inherit}
+  .back{display:flex;text-decoration:none;box-sizing:border-box;align-items:center;gap:8px;background:#e9edf2;color:var(--nav);border:0;border-radius:9px;padding:9px 12px;font-weight:600;font-size:13.5px;cursor:pointer;margin:2px 4px 10px;font-family:inherit}
   .back:hover{background:#fff}
   .seclabel{color:var(--navlabel);font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 12px 4px}
   .navitem{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--navtext);font-weight:500;font-size:13.5px;border-left:3px solid transparent}
@@ -130,7 +130,7 @@
       <div class="logo"><img src="logo.jpg" alt="Minerva"></div>
       <div><b>MINERVA</b><small>Educación Física</small></div>
     </div>
-    <button class="back" id="btn-back"><span>←</span> <span>Asignaturas</span></button>
+    <a class="back" id="btn-back" href="https://script.google.com/macros/s/AKfycbzrlfWciE8UY_ro_c-07339nQBb0gIc5OeYutk70967X9WE5Ve6txAIq058kMkv1I_h-A/exec" target="_top"><span>←</span> <span>Asignaturas</span></a>
     <div class="seclabel">Contenido</div>
     <div class="navitem on" data-sec="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Inicio</span></div>
     <div class="navitem" data-sec="pruebas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Pruebas y baremos</span></div>
@@ -507,7 +507,7 @@ function hookCesta(){
 const TITLES={inicio:'Inicio',pruebas:'Pruebas y baremos',entreno:'Entrenamiento',nutricion:'Nutrición',lesiones:'Prevención de lesiones'};
 function nav(sec){document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('on',n.getAttribute('data-sec')===sec));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.getAttribute('data-sec')===sec));g('pagetitle').textContent=TITLES[sec]||'';document.body.classList.toggle('cesta-full',sec==='nutricion');if('speechSynthesis'in window)speechSynthesis.cancel();if(sec==='entreno')pintarEntreno();if(sec==='nutricion')hookCesta();window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.navitem').forEach(n=>n.onclick=()=>nav(n.getAttribute('data-sec')));
-g('btn-back').onclick=()=>{location.href='https://script.google.com/macros/s/AKfycbzrlfWciE8UY_ro_c-07339nQBb0gIc5OeYutk70967X9WE5Ve6txAIq058kMkv1I_h-A/exec';};
+g('btn-back').onclick=()=>{try{if(window.top!==window.self)window.parent.postMessage('ef-close','*');}catch(e){}};
 (()=>{const cv=g('cesta-volver');if(cv)cv.onclick=()=>nav('inicio');})();
 
 /* init */
