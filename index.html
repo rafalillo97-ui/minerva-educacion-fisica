@@ -145,6 +145,25 @@
   .vc .vi b{display:block;font-size:13px}
   .vc .vi a{font-size:11.5px}
   @media(max-width:700px){.pv-les,.pv-tools{grid-template-columns:1fr}}
+
+  /* ── Igual que el área de Inglés de Minerva (barra lateral y cabecera) ── */
+  .side{padding:18px 12px;gap:0;color:#C9D3E1}
+  .brand{gap:12px;padding:4px 8px 10px}
+  .brand .logo{width:44px;height:44px;box-shadow:0 0 0 2px rgba(201,162,39,.7)}
+  .brand b{font-weight:700;font-size:15px;letter-spacing:.08em;line-height:1.25}
+  .brand small{display:block;color:#C9D3E1;opacity:.7;font-size:12px;letter-spacing:.04em}
+  .back{gap:4px;margin:0 8px 12px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:none;color:rgba(255,255,255,.82);font-size:13px;font-weight:400}
+  .back:hover{background:rgba(255,255,255,.08);color:#fff}
+  .seclabel{color:#C9D3E1;opacity:.5;font-size:11px;font-weight:400;letter-spacing:.08em;padding:16px 12px 6px}
+  .navitem{position:relative;gap:12px;padding:9px 12px;margin-bottom:2px;border-radius:9px;border-left:0;color:#C9D3E1;font-size:14.5px;font-weight:500}
+  .navitem svg{opacity:.85}
+  .navitem:hover{background:rgba(255,255,255,.06);color:#fff}
+  .navitem.on{background:rgba(255,255,255,.1);color:#fff}
+  .navitem.on:before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--gold)}
+  .topbar{padding:9px 28px}
+  .crumb{font-size:12px;color:var(--soft)}
+  .h1{font-size:18px;font-weight:650;margin:1px 0 0}
+  @media(max-width:700px){.side{padding:14px 8px}.back{margin:0 2px 12px;justify-content:center}.navitem.on:before{left:-8px}}
 </style>
 </head>
 <body>
