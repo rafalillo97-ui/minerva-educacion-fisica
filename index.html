@@ -295,7 +295,7 @@
       <div class="logo"><img src="logo.jpg" alt="Minerva"></div>
       <div><b>MINERVA</b><small>Educación Física</small></div>
     </div>
-    <a class="back" id="btn-back" href="https://script.google.com/macros/s/AKfycbzrlfWciE8UY_ro_c-07339nQBb0gIc5OeYutk70967X9WE5Ve6txAIq058kMkv1I_h-A/exec" target="_top"><span>←</span> <span>Asignaturas</span></a>
+    <a class="back" id="btn-back" href="https://rafalillo97-ui.github.io/minerva-web/" target="_top"><span>←</span> <span>Asignaturas</span></a>
     <div class="seclabel">Contenido</div>
     <div class="navitem on" data-sec="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Inicio</span></div>
     <div class="navitem" data-sec="pruebas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Pruebas y baremos</span></div>
@@ -913,7 +913,7 @@ function pintarEntreno(){
     const m=g('cf-modo').value;c.modo=m==='normal'?null:{tipo:m,zona:g('cf-zona').value,semana:lunHoy};store('ef_cfg',c);pintarEntreno();};
   ['cf-examen','cf-piscina','cf-pista','cf-modo','cf-zona'].forEach(id=>g(id).onchange=guarda);
   document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const d=read('ef_done',{}),k=b.dataset.done;if(d[k])delete d[k];else d[k]=1;store('ef_done',d);b.classList.toggle('on',!!d[k]);b.textContent=d[k]?'✓ Hecha':'Marcar hecha';});
-  document.querySelectorAll('[data-rev]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const c=read('ef_chk',{});const fd=new FormData(f);
+  document.querySelectorAll('[data-rev]').forEach(f=>f.querySelector('.revsave').onclick=e=>{e.preventDefault();const c=read('ef_chk',{});const fd=new FormData(f);
     c[f.dataset.rev]={ses:fd.get('ses'),can:+fd.get('can'),sue:fd.get('sue'),dol:+fd.get('dol'),zona:fd.get('zona')||'',t:Date.now()};store('ef_chk',c);pintarEntreno();
     setTimeout(()=>{const el=g('wk-'+f.dataset.rev);if(el)el.scrollIntoView({block:'start'});},50);});
   document.querySelectorAll('[data-rev-edit]').forEach(b=>b.onclick=()=>{const c=read('ef_chk',{});delete c[b.dataset.revEdit];store('ef_chk',c);pintarEntreno();setTimeout(()=>{const el=g('wk-'+b.dataset.revEdit);if(el)el.scrollIntoView({block:'start'});},50);});
@@ -936,7 +936,7 @@ function revisionHTML(key,ck){
     '<label>Sueño<select name="sue"><option value="bien">Bien</option><option value="regular">Regular</option><option value="mal">Mal</option></select></label>'+
     '<label>Dolor (0-10)<select name="dol">'+[0,1,2,3,4,5,6,7,8,9,10].map(n=>'<option value="'+n+'">'+n+(n===0?' · Nada':n<=3?' · Verde':n<=5?' · Ámbar':' · Rojo')+'</option>').join('')+'</select></label>'+
     '<label>Zona (si duele)<select name="zona"><option value="">—</option>'+Object.entries(ZONAS).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label>'+
-    '</div><button class="btn primary" type="submit">Guardar revisión</button></form>';
+    '</div><button class="btn primary revsave" type="button">Guardar revisión</button></form>';
 }
 
 /* ===== Registro de marcas + evolución ===== */
@@ -1170,15 +1170,17 @@ function pintarChip(txt){const c=g('acct-chip');if(!c)return;const a=auth();
 setInterval(()=>{if(auth())pintarChip();},60000);
 
 /* ---------- 4 · Mi cuenta ---------- */
+function enviar(fid,bid,fn){const f=g(fid),b=g(bid);if(!f||!b)return;let ocupado=false;const go=async()=>{if(ocupado)return;ocupado=true;b.disabled=true;try{await fn();}finally{ocupado=false;if(document.body.contains(b))b.disabled=false;}};
+  b.onclick=e=>{e.preventDefault();go();};f.onsubmit=e=>{e.preventDefault();go();};f.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}}));}
 function pintarCuenta(){const el=g('cuenta-body');if(!el)return;const a=auth();
   if(!activo()){el.innerHTML='<div class="card"><h2>👤 Mi cuenta</h2><p class="lead">Muy pronto podrás guardar tu progreso en tu cuenta de Minerva para no perderlo al cambiar de móvil y para que tu profesor pueda seguirte. Mientras tanto, todo se guarda en este dispositivo.</p></div>';return;}
   if(a){el.innerHTML='<div class="card"><h2>👤 Mi cuenta</h2><div class="acct-ok"><div><b>'+esc(a.nombre)+'</b><br><span class="small">'+esc(a.email)+'</span></div><div class="small">Último guardado: '+hace(read('ef_sync',0))+'</div></div>'+
     '<p>Tu Punto de partida, tus marcas, tus ajustes, tus revisiones semanales y las sesiones hechas se guardan en Minerva. Entra con el mismo correo y código en otro móvil u ordenador y lo tendrás todo. Tu profesor de Educación Física puede ver tu progreso para ayudarte.</p>'+
     '<div class="btnrow"><button class="btn primary" id="ac-sync">Sincronizar ahora</button><button class="btn" id="ac-pin">Cambiar código</button><button class="btn" id="ac-out">Salir en este dispositivo</button><button class="btn danger" id="ac-del">Borrar mi cuenta</button></div><div id="ac-msg"></div></div>';
     g('ac-sync').onclick=async()=>{g('ac-msg').innerHTML='<p class="small">Sincronizando…</p>';await sincronizar(true);g('ac-msg').innerHTML='<p class="small ok">Hecho.</p>';};
-    g('ac-pin').onclick=()=>{g('ac-msg').innerHTML='<form id="ac-pf" class="form" style="max-width:420px"><div class="field"><label>Código nuevo (4 a 6 cifras)</label><input name="p1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div><div class="field"><label>Repítelo</label><input name="p2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div><div><button class="btn primary">Guardar código</button></div></form>';
-      g('ac-pf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(!/^\d{4,6}$/.test(f.get('p1'))||f.get('p1')!==f.get('p2')){aviso('El código debe tener de 4 a 6 cifras y coincidir.');return;}
-        const r=await api('pin',{email:a.email,token:a.token,pin:f.get('p1')});if(r.ok&&r.token){a.token=r.token;store0('ef_auth',a);}g('ac-msg').innerHTML=r.ok?'<p class="small ok">Código cambiado.</p>':'<p class="small err">No se pudo cambiar: '+esc(r.err)+'</p>';};};
+    g('ac-pin').onclick=()=>{g('ac-msg').innerHTML='<form id="ac-pf" class="form" style="max-width:420px"><div class="field"><label>Código nuevo (4 a 6 cifras)</label><input name="p1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div><div class="field"><label>Repítelo</label><input name="p2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div><div><button class="btn primary" type="button" id="ac-pgo">Guardar código</button></div></form>';
+      enviar('ac-pf','ac-pgo',async()=>{const f=new FormData(g('ac-pf'));if(!/^\d{4,6}$/.test(f.get('p1'))||f.get('p1')!==f.get('p2')){aviso('El código debe tener de 4 a 6 cifras y coincidir.');return;}
+        const r=await api('pin',{email:a.email,token:a.token,pin:f.get('p1')});if(r.ok&&r.token){a.token=r.token;store0('ef_auth',a);}g('ac-msg').innerHTML=r.ok?'<p class="small ok">Código cambiado.</p>':'<p class="small err">No se pudo cambiar: '+esc(r.err)+'</p>';});};
     g('ac-out').onclick=()=>{g('ac-msg').innerHTML='<div class="box warn"><p>¿Quieres borrar también tus datos de este dispositivo? Siguen guardados en tu cuenta.</p><div class="btnrow"><button class="btn" id="ac-o1">Salir y dejar los datos aquí</button><button class="btn danger" id="ac-o2">Salir y borrarlos de aquí</button></div></div>';
       g('ac-o1').onclick=()=>{store0('ef_auth',null);pintarChip();pintarCuenta();pintarNavProf();};
       g('ac-o2').onclick=()=>{store0('ef_auth',null);SYNC.concat(['ef_meta','ef_sync']).forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});pintarChip();pintarCuenta();pintarNavProf();};};
@@ -1189,18 +1191,18 @@ function pintarCuenta(){const el=g('cuenta-body');if(!el)return;const a=auth();
   el.innerHTML='<div class="card"><h2>👤 Mi cuenta</h2><p class="lead">Guarda tu progreso en Minerva: no lo perderás si cambias de móvil o borras el navegador, y tu profesor podrá seguir tu evolución y ayudarte.</p>'+
     (DEMO?'<div class="banner">Modo demostración: los datos se guardan solo en este navegador. Prueba el panel del profesor con <b>profesor@demo.es</b> (crea esa cuenta con el código que quieras).</div>':'')+
     '<div class="tabs"><button class="tab'+(modo==='entrar'?' on':'')+'" data-m="entrar">Entrar</button><button class="tab'+(modo==='crear'?' on':'')+'" data-m="crear">Crear cuenta</button></div>'+
-    (modo==='entrar'?'<form id="ac-f" class="form acform"><div class="field"><label>Correo</label><input name="email" type="email" autocomplete="email" required></div><div class="field"><label>Código personal</label><input name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" required></div><div><button class="btn primary">Entrar</button></div></form><p class="small">¿Has olvidado tu código? Pídele a tu profesor de Educación Física que lo restablezca y vuelve a crear la cuenta con el mismo correo: no perderás nada.</p>'
-    :'<form id="ac-f" class="form acform"><div class="field"><label>Nombre y apellidos</label><input name="nombre" autocomplete="name" required maxlength="60"></div><div class="field"><label>Correo</label><input name="email" type="email" autocomplete="email" required></div><div class="field"><label>Código personal (4 a 6 cifras, como el de una tarjeta)</label><input name="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" required></div><div class="field"><label>Repite el código</label><input name="pin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" required></div><label class="chk"><input type="checkbox" name="ok" required> Acepto que mis marcas, mi plan y mis revisiones semanales se guarden en Minerva y que las vea mi profesor de Educación Física. Puedo borrarlos cuando quiera desde aquí.</label><div><button class="btn primary">Crear cuenta</button></div></form>')+
+    (modo==='entrar'?'<form id="ac-f" class="form acform"><div class="field"><label>Correo</label><input name="email" type="email" autocomplete="email" required></div><div class="field"><label>Código personal</label><input name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" required></div><div><button class="btn primary" type="button" id="ac-go">Entrar</button></div></form><p class="small">¿Has olvidado tu código? Pídele a tu profesor de Educación Física que lo restablezca y vuelve a crear la cuenta con el mismo correo: no perderás nada.</p>'
+    :'<form id="ac-f" class="form acform"><div class="field"><label>Nombre y apellidos</label><input name="nombre" autocomplete="name" required maxlength="60"></div><div class="field"><label>Correo</label><input name="email" type="email" autocomplete="email" required></div><div class="field"><label>Código personal (4 a 6 cifras, como el de una tarjeta)</label><input name="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" required></div><div class="field"><label>Repite el código</label><input name="pin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" required></div><label class="chk"><input type="checkbox" name="ok" required> Acepto que mis marcas, mi plan y mis revisiones semanales se guarden en Minerva y que las vea mi profesor de Educación Física. Puedo borrarlos cuando quiera desde aquí.</label><div><button class="btn primary" type="button" id="ac-go">Crear cuenta</button></div></form>')+
     '<div id="ac-msg"></div></div>';
   el.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{store0('ef_acmode',b.dataset.m);pintarCuenta();});
-  g('ac-f').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),email=String(f.get('email')).trim().toLowerCase(),pin=String(f.get('pin'));
+  enviar('ac-f','ac-go',async()=>{const fm=g('ac-f');if(!fm.reportValidity())return;const f=new FormData(fm),email=String(f.get('email')).trim().toLowerCase(),pin=String(f.get('pin'));
     if(!/^\d{4,6}$/.test(pin)){g('ac-msg').innerHTML='<p class="small err">El código debe tener de 4 a 6 cifras.</p>';return;}
     if(modo==='crear'&&pin!==f.get('pin2')){g('ac-msg').innerHTML='<p class="small err">Los códigos no coinciden.</p>';return;}
     g('ac-msg').innerHTML='<p class="small">Un momento…</p>';
     let r;try{r=await api(modo==='crear'?'registro':'entrar',{email,pin,nombre:String(f.get('nombre')||'').trim()});}catch(err){r={ok:false,err:'No hay conexión. Inténtalo de nuevo.'};}
     if(!r.ok){g('ac-msg').innerHTML='<p class="small err">'+esc(r.err)+'</p>';return;}
     store0('ef_auth',{email,token:r.token,nombre:r.nombre,prof:!!r.prof});
-    aplicar(fusionar(paquete(),r.datos||{}));await sincronizar(true);pintarCuenta();pintarNavProf();aviso('¡Listo! Tu progreso ya se guarda en Minerva.');};
+    aplicar(fusionar(paquete(),r.datos||{}));await sincronizar(true);pintarCuenta();pintarNavProf();aviso('¡Listo! Tu progreso ya se guarda en Minerva.');});
 }
 
 /* ---------- 5 · Panel del profesor ---------- */
@@ -1401,13 +1403,14 @@ function pintarHerramientas(){const el=g('herr-body');if(!el)return;let hoyH='';
    ['nat','🏊','Natación 50 m','Cronómetro con parcial de 25 m y pitido a tu ritmo objetivo.'],
    ['sim','🎯','Simulacro del examen','Las pruebas en orden, con descansos, apto y nota al final.']];
   let enMarco=false;try{enMarco=window.top!==window.self;}catch(x){enMarco=true;}
-  el.innerHTML=(enMarco?'<div class="banner">Para entrenar con el móvil, <b>abre Educación Física a pantalla completa</b>: así la pantalla no se apaga y los pitidos funcionan mejor. <a class="btn primary" style="margin-left:6px;display:inline-block;text-decoration:none" href="https://rafalillo97-ui.github.io/minerva-educacion-fisica/#herramientas" target="_blank" rel="noopener">Abrir a pantalla completa ↗</a>'+(auth()?'':'<br><span class="small">Entra en <a class="ej" data-go="cuenta">Mi cuenta</a> para tener los mismos datos aquí y allí.</span>')+'</div>':'')+
+  el.innerHTML=(enMarco?'<div class="banner">Para entrenar con el móvil, <b>abre Educación Física a pantalla completa</b>: así la pantalla no se apaga y los pitidos funcionan mejor. <a class="btn primary" style="margin-left:6px;display:inline-block;text-decoration:none" href="https://rafalillo97-ui.github.io/minerva-educacion-fisica/#herramientas" target="_blank" rel="noopener">Abrir a pantalla completa ↗</a>'+'<br><span class="small">Si no se abre, escribe en el navegador del móvil: <b>rafalillo97-ui.github.io/minerva-educacion-fisica</b> <button class="linkbtn" id="cp-url">copiar</button></span>'+(auth()?'':'<br><span class="small">Entra en <a class="ej" data-go="cuenta">Mi cuenta</a> para tener los mismos datos en cualquier dispositivo.</span>')+'</div>':'')+
    '<div class="card"><h2>📅 Hoy te toca</h2>'+hoyH+'</div>'+
    '<div class="toolgrid">'+T.map(t=>'<button class="toolcard" data-tool="'+t[0]+'"><span class="ti">'+t[1]+'</span><b>'+t[2]+'</b><span>'+t[3]+'</span></button>').join('')+'</div>'+
    '<div class="card"><h2>📱 Úsalo en el móvil, sin instalar nada</h2><div class="grid2"><div><ul>'+
    '<li><b>Sube el volumen</b> o usa auriculares: los pitidos y la voz te guían sin mirar la pantalla.</li><li>La <b>pantalla se mantiene encendida</b> sola mientras usas una herramienta (en móviles compatibles).</li><li>En Android el móvil <b>vibra</b> en cada aviso.</li><li>Con un <b>compañero</b> es más fácil: él toca la pantalla en la agilidad, la natación o las flexiones.</li></ul></div>'+
    '<div class="box"><h4>Ponlo en la pantalla de inicio</h4><p><b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio».<br><b>Android (Chrome):</b> menú ⋮ → «Añadir a pantalla de inicio».</p><p class="small">Se abre como una aplicación, directamente en «Entrenar ahora». No ocupa espacio ni necesita la tienda de aplicaciones.</p></div></div>'+
    '<p class="small">Sonido: '+(SND.pit?'activado':'desactivado')+' (cámbialo con el altavoz 🔊 de arriba a la derecha dentro de cada herramienta).</p></div>';
+  const cp=g('cp-url');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText('https://rafalillo97-ui.github.io/minerva-educacion-fisica/#herramientas');aviso('Dirección copiada');}catch(x){aviso('Cópiala a mano: rafalillo97-ui.github.io/minerva-educacion-fisica');}};
   enlazar(el);}
 
 /* ---------- 9 · Fichas de ejercicios ---------- */
