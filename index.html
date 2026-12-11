@@ -287,6 +287,37 @@
   @media(max-width:700px){.back span:first-child{display:inline}.back{justify-content:center}
     .dayrow{gap:6px}.toolbtn,.donebtn{padding:5px 9px;font-size:11.5px}.weekbody{padding-left:0;padding-right:0}
     .run-big{letter-spacing:-1px}}
+
+  /* Mi cuenta (rediseño) */
+  .accard{padding:0;overflow:hidden}
+  .acgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);align-items:stretch}
+  .acinfo{padding:30px 32px;background:linear-gradient(160deg,#0a2540,#123a63);color:#fff}
+  .acinfo h2{color:#fff;font-size:24px;margin:0 0 4px}
+  .acsub{color:#c9d3e1;margin:0 0 22px;font-size:15px}
+  .acben{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+  .acben li{display:flex;gap:14px;align-items:flex-start}
+  .acben b{display:block;font-size:15px;margin-bottom:2px}.acben span{color:#c9d3e1;font-size:14px;line-height:1.45}
+  .acico{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(201,162,39,.16);color:var(--gold);display:flex;align-items:center;justify-content:center}
+  .acico svg{width:22px;height:22px}
+  .acbox{padding:26px 28px;background:var(--card)}
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:12px;padding:4px;margin:0 0 20px;gap:4px}
+  .seg .tab{border:0;border-radius:9px;background:transparent;min-height:40px;color:var(--soft);margin:0}
+  .seg .tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+  .acf{display:flex;flex-direction:column;gap:14px}
+  .acfield{display:flex;flex-direction:column;gap:6px}
+  .acfield>span{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .acfield input{width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:16px Inter,sans-serif;background:#fff;color:var(--ink)}
+  .acfield input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,111,235,.15)}
+  .acfield input::placeholder{color:#a0aab8}
+  .acrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .achelp{margin:-4px 0 0;font-size:13px;color:var(--soft);line-height:1.45}
+  .acchk{font-size:13.5px;color:var(--ink);background:var(--chip);border-radius:10px;padding:11px 12px}
+  .acbtn{width:100%;height:48px;font-size:15.5px;justify-content:center;border-radius:10px}
+  .acerr{margin:0;background:var(--nobg);color:var(--no);border-radius:9px;padding:9px 12px;font-size:14px}
+  .acwait{margin:0;color:var(--soft);font-size:14px}
+  @media(max-width:860px){.acgrid{grid-template-columns:1fr}.acinfo{padding:24px 22px}.acbox{padding:22px 20px}}
+  @media(max-width:420px){.acrow{grid-template-columns:1fr}}
+  .accard p,.accard span,.accard small{text-align:left;hyphens:none;-webkit-hyphens:none}
 </style>
 </head>
 <body>
@@ -1187,20 +1218,40 @@ function pintarCuenta(){const el=g('cuenta-body');if(!el)return;const a=auth();
     g('ac-del').onclick=()=>{g('ac-msg').innerHTML='<div class="box warn"><p><b>Se borrarán de Minerva todos tus datos de Educación Física.</b> No se puede deshacer.</p><button class="btn danger" id="ac-d2">Sí, borrar mi cuenta</button></div>';
       g('ac-d2').onclick=async()=>{const r=await api('borrar',{email:a.email,token:a.token});if(r.ok){store0('ef_auth',null);pintarChip();pintarCuenta();pintarNavProf();aviso('Cuenta borrada. Tus datos siguen solo en este dispositivo.');}else aviso('No se pudo borrar: '+r.err);};};
     return;}
-  const modo=read('ef_acmode','entrar');
-  el.innerHTML='<div class="card"><h2>👤 Mi cuenta</h2><p class="lead">Guarda tu progreso en Minerva: no lo perderás si cambias de móvil o borras el navegador, y tu profesor podrá seguir tu evolución y ayudarte.</p>'+
-    (DEMO?'<div class="banner">Modo demostración: los datos se guardan solo en este navegador. Prueba el panel del profesor con <b>profesor@demo.es</b> (crea esa cuenta con el código que quieras).</div>':'')+
-    '<div class="tabs"><button class="tab'+(modo==='entrar'?' on':'')+'" data-m="entrar">Entrar</button><button class="tab'+(modo==='crear'?' on':'')+'" data-m="crear">Crear cuenta</button></div>'+
-    (modo==='entrar'?'<form id="ac-f" class="form acform"><div class="field"><label>Correo</label><input name="email" type="email" autocomplete="email" required></div><div class="field"><label>Código personal</label><input name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" required></div><div><button class="btn primary" type="button" id="ac-go">Entrar</button></div></form><p class="small">¿Has olvidado tu código? Pídele a tu profesor de Educación Física que lo restablezca y vuelve a crear la cuenta con el mismo correo: no perderás nada.</p>'
-    :'<form id="ac-f" class="form acform"><div class="field"><label>Nombre y apellidos</label><input name="nombre" autocomplete="name" required maxlength="60"></div><div class="field"><label>Correo</label><input name="email" type="email" autocomplete="email" required></div><div class="field"><label>Código personal (4 a 6 cifras, como el de una tarjeta)</label><input name="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" required></div><div class="field"><label>Repite el código</label><input name="pin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" required></div><label class="chk"><input type="checkbox" name="ok" required> Acepto que mis marcas, mi plan y mis revisiones semanales se guarden en Minerva y que las vea mi profesor de Educación Física. Puedo borrarlos cuando quiera desde aquí.</label><div><button class="btn primary" type="button" id="ac-go">Crear cuenta</button></div></form>')+
-    '<div id="ac-msg"></div></div>';
+  const modo=read('ef_acmode','crear'),crear=modo==='crear';
+  const ICO={guarda:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',disp:'<rect x="3" y="4" width="13" height="9" rx="1.5"/><rect x="17" y="8" width="4" height="10" rx="1"/><path d="M7 17h6M9.5 13v4"/>',prof:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><path d="M15 11l2 2 4-4"/>'};
+  const ben=(i,t,d)=>'<li><span class="acico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICO[i]+'</svg></span><div><b>'+t+'</b><span>'+d+'</span></div></li>';
+  const campo2=(n,lab,tipo,extra,ayuda)=>'<label class="acfield"><span>'+lab+'</span><input name="'+n+'" type="'+tipo+'" '+extra+'>'+(ayuda?'<small>'+ayuda+'</small>':'')+'</label>';
+  el.innerHTML='<div class="card accard">'+
+    (DEMO?'<div class="banner">Modo demostración: los datos se guardan solo en este navegador. Para probar el panel del profesor, crea una cuenta con <b>profesor@demo.es</b>.</div>':'')+
+    '<div class="acgrid"><div class="acinfo"><h2>Tu cuenta de Educación Física</h2><p class="acsub">Guarda tu progreso y llévalo contigo.</p><ul class="acben">'+
+    ben('guarda','Tu progreso, a salvo','Punto de partida, marcas y revisiones guardados aunque cambies de móvil o borres el navegador.')+
+    ben('disp','En cualquier dispositivo','Entra con tu correo en el móvil o en el ordenador y sigue donde lo dejaste.')+
+    ben('prof','Tu profesor te acompaña','Ve cómo evolucionas y puede ayudarte si algo no va bien.')+'</ul></div>'+
+    '<div class="acbox"><div class="seg" role="tablist"><button class="tab'+(crear?' on':'')+'" data-m="crear" role="tab" aria-selected="'+crear+'">Soy nuevo</button><button class="tab'+(crear?'':' on')+'" data-m="entrar" role="tab" aria-selected="'+!crear+'">Ya tengo cuenta</button></div>'+
+    '<form id="ac-f" class="acf" novalidate>'+
+    (crear?campo2('nombre','Nombre y apellidos','text','autocomplete="name" maxlength="60" placeholder="Juan Pérez García" required')+
+      campo2('email','Correo electrónico','email','autocomplete="email" placeholder="tu@correo.com" required')+
+      '<div class="acrow">'+campo2('pin','Crea tu código','password','inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="4 a 6 cifras" required')+campo2('pin2','Repítelo','password','inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="••••" required')+'</div>'+
+      '<p class="achelp">Lo usarás para entrar desde cualquier dispositivo. No uses el PIN de tu tarjeta.</p>'+
+      '<label class="chk acchk"><input type="checkbox" name="ok"><span>Acepto que mi progreso se guarde en Minerva y que lo vea mi profesor. Puedo borrarlo cuando quiera.</span></label>'+
+      '<button class="btn primary acbtn" type="button" id="ac-go">Crear mi cuenta</button>'
+    :campo2('email','Correo electrónico','email','autocomplete="email" placeholder="tu@correo.com" required')+
+      campo2('pin','Código','password','inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="Tu código de 4 a 6 cifras" required')+
+      '<button class="btn primary acbtn" type="button" id="ac-go">Entrar</button>'+
+      '<p class="achelp">¿Has olvidado el código? Pide a tu profesor que lo restablezca y vuelve a crear la cuenta con el mismo correo. No perderás nada.</p>')+
+    '<div id="ac-msg" role="alert"></div></form></div></div></div>';
   el.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{store0('ef_acmode',b.dataset.m);pintarCuenta();});
-  enviar('ac-f','ac-go',async()=>{const fm=g('ac-f');if(!fm.reportValidity())return;const f=new FormData(fm),email=String(f.get('email')).trim().toLowerCase(),pin=String(f.get('pin'));
-    if(!/^\d{4,6}$/.test(pin)){g('ac-msg').innerHTML='<p class="small err">El código debe tener de 4 a 6 cifras.</p>';return;}
-    if(modo==='crear'&&pin!==f.get('pin2')){g('ac-msg').innerHTML='<p class="small err">Los códigos no coinciden.</p>';return;}
-    g('ac-msg').innerHTML='<p class="small">Un momento…</p>';
+  enviar('ac-f','ac-go',async()=>{const fm=g('ac-f');const f=new FormData(fm),email=String(f.get('email')||'').trim().toLowerCase(),pin=String(f.get('pin')||'');
+    const mal=t=>{g('ac-msg').innerHTML='<p class="acerr">'+t+'</p>';};
+    if(modo==='crear'&&String(f.get('nombre')||'').trim().length<3)return mal('Escribe tu nombre y apellidos.');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return mal('Revisa el correo electrónico.');
+    if(modo==='crear'&&!f.get('ok'))return mal('Para crear la cuenta tienes que aceptar la casilla.');
+    if(!/^\d{4,6}$/.test(pin))return mal('El código debe tener de 4 a 6 cifras, sin letras.');
+    if(modo==='crear'&&pin!==f.get('pin2'))return mal('Los dos códigos no coinciden.');
+    g('ac-msg').innerHTML='<p class="acwait">Un momento…</p>';
     let r;try{r=await api(modo==='crear'?'registro':'entrar',{email,pin,nombre:String(f.get('nombre')||'').trim()});}catch(err){r={ok:false,err:'No hay conexión. Inténtalo de nuevo.'};}
-    if(!r.ok){g('ac-msg').innerHTML='<p class="small err">'+esc(r.err)+'</p>';return;}
+    if(!r.ok)return mal(esc(r.err));
     store0('ef_auth',{email,token:r.token,nombre:r.nombre,prof:!!r.prof});
     aplicar(fusionar(paquete(),r.datos||{}));await sincronizar(true);pintarCuenta();pintarNavProf();aviso('¡Listo! Tu progreso ya se guarda en Minerva.');});
 }
