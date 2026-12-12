@@ -336,8 +336,7 @@
     <div class="navitem" data-sec="nutricion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 0 7 3 7 8s-3 10-7 10-7-5-7-10 3-8 7-8z"/><path d="M12 3v18"/></svg><span>Nutrición</span></div>
     <div class="navitem" data-sec="lesiones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Prevención de lesiones</span></div>
     <div class="navitem" data-sec="examen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>Día del examen</span></div>
-    <div class="seclabel">Tu progreso</div>
-    <div class="navitem" data-sec="cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span>Mi cuenta</span></div>
+    <div class="seclabel" id="sl-prof" style="display:none">Profesor</div>
     <div class="navitem" data-sec="profesor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16V10M11 16V5M16 16v-4M21 16V8"/></svg><span>Panel del profesor</span></div>
     <button class="acct-chip" id="acct-chip" type="button"></button>
   </aside>
@@ -403,7 +402,6 @@
       <section class="sec" data-sec="examen"><div id="examen-body"></div></section>
 
       <!-- MI CUENTA -->
-      <section class="sec" data-sec="cuenta"><div id="cuenta-body"></div></section>
 
       <!-- PANEL DEL PROFESOR -->
       <section class="sec" data-sec="profesor"><div id="profesor-body"></div></section>
@@ -1064,7 +1062,7 @@ function hookCesta(){
 }
 
 /* ===== Navegación ===== */
-const TITLES={inicio:'Inicio',pruebas:'Pruebas y baremos',entreno:'Entrenamiento',herramientas:'Entrenar ahora',ejercicios:'Fichas de ejercicios',nutricion:'Nutrición',lesiones:'Prevención de lesiones',examen:'Día del examen',cuenta:'Mi cuenta',profesor:'Panel del profesor'};
+const TITLES={inicio:'Inicio',pruebas:'Pruebas y baremos',entreno:'Entrenamiento',herramientas:'Entrenar ahora',ejercicios:'Fichas de ejercicios',nutricion:'Nutrición',lesiones:'Prevención de lesiones',examen:'Día del examen',profesor:'Panel del profesor'};
 function nav(sec){document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('on',n.getAttribute('data-sec')===sec));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.getAttribute('data-sec')===sec));g('pagetitle').textContent=TITLES[sec]||'';document.body.classList.toggle('cesta-full',sec==='nutricion');if('speechSynthesis'in window)speechSynthesis.cancel();if(sec==='entreno')pintarEntreno();if(sec==='nutricion')hookCesta();if(window.EFX)EFX.alNavegar(sec);window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.navitem').forEach(n=>n.onclick=()=>nav(n.getAttribute('data-sec')));
 g('btn-back').onclick=e=>{let dentro=false;try{dentro=window.top!==window.self;}catch(x){dentro=true;}if(!dentro)return;e.preventDefault();const u=g('btn-back').href;try{window.parent.postMessage('ef-close','*');}catch(x){}setTimeout(()=>{try{window.open(u,'_top');}catch(x){location.href=u;}},700);};
@@ -1144,30 +1142,25 @@ store=function(k,v){store0(k,v);if(SYNC.includes(k)){const m=read('ef_meta',{});
 /* ---------- 2 · Servidor (o simulación en modo demostración) ---------- */
 function mockApi(q){let db;try{db=JSON.parse(localStorage.getItem('efmock'))||{u:{}};}catch(e){db={u:{}};}
   const save=()=>localStorage.setItem('efmock',JSON.stringify(db)),PROF=['profesor@demo.es'];
-  const tok=()=>'t'+Math.random().toString(36).slice(2);const u=db.u[(q.email||'').toLowerCase()];
-  const auth=()=>u&&u.token===q.token;
+  const tok=()=>'t'+Math.random().toString(36).slice(2);
+  /* Sesiones de Minerva simuladas: cpaes_token = demo-<nombre> */
+  if(q.acc==='minerva'){const m=/^demo-([a-z]+)$/.exec(q.mtk||'');if(!m)return{ok:false,err:'minerva'};
+    const email=m[1]==='profesor'?'profesor@demo.es':m[1]+'@demo.es',nombre=m[1]==='profesor'?'Profesor Demo':m[1][0].toUpperCase()+m[1].slice(1)+' Pérez';
+    const u=db.u[email]=db.u[email]||{datos:{},creado:Date.now()};u.nombre=nombre;u.token=tok();u.ultimo=Date.now();save();
+    return{ok:true,email,nombre,token:u.token,prof:PROF.includes(email),datos:u.datos};}
+  const u=db.u[(q.email||'').toLowerCase()],auth=()=>u&&u.token===q.token;
   switch(q.acc){
-    case 'registro':if(u&&u.pin)return{ok:false,err:'Ya existe una cuenta con ese correo. Entra con tu código.'};
-      db.u[q.email.toLowerCase()]=Object.assign(u||{datos:{}},{nombre:q.nombre,pin:q.pin,token:tok(),ultimo:Date.now(),creado:Date.now()});save();
-      return{ok:true,token:db.u[q.email.toLowerCase()].token,nombre:q.nombre,prof:PROF.includes(q.email.toLowerCase()),datos:db.u[q.email.toLowerCase()].datos};
-    case 'entrar':if(!u||!u.pin)return{ok:false,err:'No hay ninguna cuenta con ese correo. Créala en «Crear cuenta».'};
-      if(u.pin!==q.pin)return{ok:false,err:'Código incorrecto.'};u.token=tok();u.ultimo=Date.now();save();
-      return{ok:true,token:u.token,nombre:u.nombre,prof:PROF.includes(q.email.toLowerCase()),datos:u.datos};
     case 'cargar':if(!auth())return{ok:false,err:'sesion'};return{ok:true,datos:u.datos};
     case 'guardar':if(!auth())return{ok:false,err:'sesion'};u.datos=q.datos;u.ultimo=Date.now();save();return{ok:true};
-    case 'pin':if(!auth())return{ok:false,err:'sesion'};u.pin=q.pin;save();return{ok:true};
-    case 'borrar':if(!auth())return{ok:false,err:'sesion'};delete db.u[q.email.toLowerCase()];save();return{ok:true};
     case 'panel':if(!auth()||!PROF.includes(q.email.toLowerCase()))return{ok:false,err:'No tienes permiso de profesor.'};
       return{ok:true,alumnos:Object.entries(db.u).filter(([e])=>!PROF.includes(e)).map(([e,x])=>({email:e,nombre:x.nombre,ultimo:x.ultimo,datos:x.datos||{}}))};
-    case 'resetpin':if(!auth()||!PROF.includes(q.email.toLowerCase()))return{ok:false,err:'No tienes permiso de profesor.'};
-      if(db.u[q.alumno]){db.u[q.alumno].pin='';db.u[q.alumno].token='';save();}return{ok:true};
   }return{ok:false,err:'Acción desconocida'};}
 async function api(acc,data){const q=Object.assign({acc},data||{});
   if(DEMO){await new Promise(r=>setTimeout(r,250));return mockApi(q);}
   if(!EF_API)return{ok:false,err:'inactivo'};
   const r=await fetch(EF_API,{method:'POST',body:JSON.stringify(q)});return r.json();}
 const activo=()=>DEMO||!!EF_API;
-const auth=()=>read('ef_auth',null);
+const auth=()=>{const a=read('ef_auth',null);return a&&a.mh?a:null;};
 
 /* ---------- 3 · Sincronización ---------- */
 function paquete(){const m=read('ef_meta',{}),d={v:2};SYNC.forEach(k=>{const v=read(k,null);if(v!=null)d[k]={v,t:m[k]||0};});return d;}
@@ -1185,7 +1178,7 @@ let tSub=null,subiendo=false,estado='';
 function programarSubida(){if(!auth()||!activo())return;clearTimeout(tSub);tSub=setTimeout(sincronizar,2500);pintarChip('Guardando…');}
 async function sincronizar(repintar){const a=auth();if(!a||!activo()||subiendo)return;subiendo=true;
   try{const r=await api('cargar',{email:a.email,token:a.token});
-    if(!r.ok){if(r.err==='sesion'){store0('ef_auth',null);pintarChip();aviso('Tu sesión ha caducado: vuelve a entrar en Mi cuenta.');}else pintarChip('Sin conexión');subiendo=false;return;}
+    if(!r.ok){if(r.err==='sesion'){store0('ef_auth',null);subiendo=false;vincular();return;}else pintarChip('Sin conexión');subiendo=false;return;}
     const antes=JSON.stringify(paquete()),f=fusionar(paquete(),r.datos||{});aplicar(f);
     const w=await api('guardar',{email:a.email,token:a.token,datos:f});
     estado=w.ok?'ok':'err';store0('ef_sync',Date.now());pintarChip();
@@ -1195,69 +1188,36 @@ async function sincronizar(repintar){const a=auth();if(!a||!activo()||subiendo)r
 window.addEventListener('online',()=>sincronizar(true));
 function hace(t){if(!t)return '';const s=Math.round((Date.now()-t)/1000);return s<60?'ahora':s<3600?'hace '+Math.round(s/60)+' min':s<86400?'hace '+Math.round(s/3600)+' h':'el '+new Date(t).toLocaleDateString('es-ES');}
 function pintarChip(txt){const c=g('acct-chip');if(!c)return;const a=auth();
-  if(!activo()){c.innerHTML='<span class="dot off"></span><span>Progreso en este dispositivo</span>';return;}
-  if(!a){c.innerHTML='<span class="dot off"></span><span>Guarda tu progreso<br><b>Entrar en Mi cuenta</b></span>';return;}
-  c.innerHTML='<span class="dot '+(txt?'busy':'on')+'"></span><span>'+esc(a.nombre.split(' ')[0])+'<br><small>'+(txt||('Guardado '+hace(read('ef_sync',0))))+'</small></span>';}
+  if(!activo()){c.innerHTML='<span class="dot off"></span><span>Progreso guardado<br><small>en este dispositivo</small></span>';c.title='';return;}
+  if(!a){c.innerHTML='<span class="dot '+(txt?'busy':'off')+'"></span><span>'+(txt?esc(txt):'Entra en Minerva<br><small>para guardar tu progreso</small>')+'</span>';c.title=txt?'':'Abrir Minerva e iniciar sesión';return;}
+  c.innerHTML='<span class="dot '+(txt?'busy':'on')+'"></span><span>'+esc(a.nombre.split(' ')[0])+'<br><small>'+(txt||('Guardado en tu perfil '+hace(read('ef_sync',0))))+'</small></span>';c.title='Tu progreso se guarda en tu perfil de Minerva';}
 setInterval(()=>{if(auth())pintarChip();},60000);
 
-/* ---------- 4 · Mi cuenta ---------- */
-function enviar(fid,bid,fn){const f=g(fid),b=g(bid);if(!f||!b)return;let ocupado=false;const go=async()=>{if(ocupado)return;ocupado=true;b.disabled=true;try{await fn();}finally{ocupado=false;if(document.body.contains(b))b.disabled=false;}};
-  b.onclick=e=>{e.preventDefault();go();};f.onsubmit=e=>{e.preventDefault();go();};f.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}}));}
-function pintarCuenta(){const el=g('cuenta-body');if(!el)return;const a=auth();
-  if(!activo()){el.innerHTML='<div class="card"><h2>👤 Mi cuenta</h2><p class="lead">Muy pronto podrás guardar tu progreso en tu cuenta de Minerva para no perderlo al cambiar de móvil y para que tu profesor pueda seguirte. Mientras tanto, todo se guarda en este dispositivo.</p></div>';return;}
-  if(a){el.innerHTML='<div class="card"><h2>👤 Mi cuenta</h2><div class="acct-ok"><div><b>'+esc(a.nombre)+'</b><br><span class="small">'+esc(a.email)+'</span></div><div class="small">Último guardado: '+hace(read('ef_sync',0))+'</div></div>'+
-    '<p>Tu Punto de partida, tus marcas, tus ajustes, tus revisiones semanales y las sesiones hechas se guardan en Minerva. Entra con el mismo correo y código en otro móvil u ordenador y lo tendrás todo. Tu profesor de Educación Física puede ver tu progreso para ayudarte.</p>'+
-    '<div class="btnrow"><button class="btn primary" id="ac-sync">Sincronizar ahora</button><button class="btn" id="ac-pin">Cambiar código</button><button class="btn" id="ac-out">Salir en este dispositivo</button><button class="btn danger" id="ac-del">Borrar mi cuenta</button></div><div id="ac-msg"></div></div>';
-    g('ac-sync').onclick=async()=>{g('ac-msg').innerHTML='<p class="small">Sincronizando…</p>';await sincronizar(true);g('ac-msg').innerHTML='<p class="small ok">Hecho.</p>';};
-    g('ac-pin').onclick=()=>{g('ac-msg').innerHTML='<form id="ac-pf" class="form" style="max-width:420px"><div class="field"><label>Código nuevo (4 a 6 cifras)</label><input name="p1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div><div class="field"><label>Repítelo</label><input name="p2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6"></div><div><button class="btn primary" type="button" id="ac-pgo">Guardar código</button></div></form>';
-      enviar('ac-pf','ac-pgo',async()=>{const f=new FormData(g('ac-pf'));if(!/^\d{4,6}$/.test(f.get('p1'))||f.get('p1')!==f.get('p2')){aviso('El código debe tener de 4 a 6 cifras y coincidir.');return;}
-        const r=await api('pin',{email:a.email,token:a.token,pin:f.get('p1')});if(r.ok&&r.token){a.token=r.token;store0('ef_auth',a);}g('ac-msg').innerHTML=r.ok?'<p class="small ok">Código cambiado.</p>':'<p class="small err">No se pudo cambiar: '+esc(r.err)+'</p>';});};
-    g('ac-out').onclick=()=>{g('ac-msg').innerHTML='<div class="box warn"><p>¿Quieres borrar también tus datos de este dispositivo? Siguen guardados en tu cuenta.</p><div class="btnrow"><button class="btn" id="ac-o1">Salir y dejar los datos aquí</button><button class="btn danger" id="ac-o2">Salir y borrarlos de aquí</button></div></div>';
-      g('ac-o1').onclick=()=>{store0('ef_auth',null);pintarChip();pintarCuenta();pintarNavProf();};
-      g('ac-o2').onclick=()=>{store0('ef_auth',null);SYNC.concat(['ef_meta','ef_sync']).forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});pintarChip();pintarCuenta();pintarNavProf();};};
-    g('ac-del').onclick=()=>{g('ac-msg').innerHTML='<div class="box warn"><p><b>Se borrarán de Minerva todos tus datos de Educación Física.</b> No se puede deshacer.</p><button class="btn danger" id="ac-d2">Sí, borrar mi cuenta</button></div>';
-      g('ac-d2').onclick=async()=>{const r=await api('borrar',{email:a.email,token:a.token});if(r.ok){store0('ef_auth',null);pintarChip();pintarCuenta();pintarNavProf();aviso('Cuenta borrada. Tus datos siguen solo en este dispositivo.');}else aviso('No se pudo borrar: '+r.err);};};
-    return;}
-  const modo=read('ef_acmode','crear'),crear=modo==='crear';
-  const ICO={guarda:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',disp:'<rect x="3" y="4" width="13" height="9" rx="1.5"/><rect x="17" y="8" width="4" height="10" rx="1"/><path d="M7 17h6M9.5 13v4"/>',prof:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><path d="M15 11l2 2 4-4"/>'};
-  const ben=(i,t,d)=>'<li><span class="acico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICO[i]+'</svg></span><div><b>'+t+'</b><span>'+d+'</span></div></li>';
-  const campo2=(n,lab,tipo,extra,ayuda)=>'<label class="acfield"><span>'+lab+'</span><input name="'+n+'" type="'+tipo+'" '+extra+'>'+(ayuda?'<small>'+ayuda+'</small>':'')+'</label>';
-  el.innerHTML='<div class="card accard">'+
-    (DEMO?'<div class="banner">Modo demostración: los datos se guardan solo en este navegador. Para probar el panel del profesor, crea una cuenta con <b>profesor@demo.es</b>.</div>':'')+
-    '<div class="acgrid"><div class="acinfo"><h2>Tu cuenta de Educación Física</h2><p class="acsub">Guarda tu progreso y llévalo contigo.</p><ul class="acben">'+
-    ben('guarda','Tu progreso, a salvo','Punto de partida, marcas y revisiones guardados aunque cambies de móvil o borres el navegador.')+
-    ben('disp','En cualquier dispositivo','Entra con tu correo en el móvil o en el ordenador y sigue donde lo dejaste.')+
-    ben('prof','Tu profesor te acompaña','Ve cómo evolucionas y puede ayudarte si algo no va bien.')+'</ul></div>'+
-    '<div class="acbox"><div class="seg" role="tablist"><button class="tab'+(crear?' on':'')+'" data-m="crear" role="tab" aria-selected="'+crear+'">Soy nuevo</button><button class="tab'+(crear?'':' on')+'" data-m="entrar" role="tab" aria-selected="'+!crear+'">Ya tengo cuenta</button></div>'+
-    '<form id="ac-f" class="acf" novalidate>'+
-    (crear?campo2('nombre','Nombre y apellidos','text','autocomplete="name" maxlength="60" placeholder="Juan Pérez García" required')+
-      campo2('email','Correo electrónico','email','autocomplete="email" placeholder="tu@correo.com" required')+
-      '<div class="acrow">'+campo2('pin','Crea tu código','password','inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="4 a 6 cifras" required')+campo2('pin2','Repítelo','password','inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="••••" required')+'</div>'+
-      '<p class="achelp">Lo usarás para entrar desde cualquier dispositivo. No uses el PIN de tu tarjeta.</p>'+
-      '<label class="chk acchk"><input type="checkbox" name="ok"><span>Acepto que mi progreso se guarde en Minerva y que lo vea mi profesor. Puedo borrarlo cuando quiera.</span></label>'+
-      '<button class="btn primary acbtn" type="button" id="ac-go">Crear mi cuenta</button>'
-    :campo2('email','Correo electrónico','email','autocomplete="email" placeholder="tu@correo.com" required')+
-      campo2('pin','Código','password','inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="Tu código de 4 a 6 cifras" required')+
-      '<button class="btn primary acbtn" type="button" id="ac-go">Entrar</button>'+
-      '<p class="achelp">¿Has olvidado el código? Pide a tu profesor que lo restablezca y vuelve a crear la cuenta con el mismo correo. No perderás nada.</p>')+
-    '<div id="ac-msg" role="alert"></div></form></div></div></div>';
-  el.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{store0('ef_acmode',b.dataset.m);pintarCuenta();});
-  enviar('ac-f','ac-go',async()=>{const fm=g('ac-f');const f=new FormData(fm),email=String(f.get('email')||'').trim().toLowerCase(),pin=String(f.get('pin')||'');
-    const mal=t=>{g('ac-msg').innerHTML='<p class="acerr">'+t+'</p>';};
-    if(modo==='crear'&&String(f.get('nombre')||'').trim().length<3)return mal('Escribe tu nombre y apellidos.');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return mal('Revisa el correo electrónico.');
-    if(modo==='crear'&&!f.get('ok'))return mal('Para crear la cuenta tienes que aceptar la casilla.');
-    if(!/^\d{4,6}$/.test(pin))return mal('El código debe tener de 4 a 6 cifras, sin letras.');
-    if(modo==='crear'&&pin!==f.get('pin2'))return mal('Los dos códigos no coinciden.');
-    g('ac-msg').innerHTML='<p class="acwait">Un momento…</p>';
-    let r;try{r=await api(modo==='crear'?'registro':'entrar',{email,pin,nombre:String(f.get('nombre')||'').trim()});}catch(err){r={ok:false,err:'No hay conexión. Inténtalo de nuevo.'};}
-    if(!r.ok)return mal(esc(r.err));
-    store0('ef_auth',{email,token:r.token,nombre:r.nombre,prof:!!r.prof});
-    aplicar(fusionar(paquete(),r.datos||{}));await sincronizar(true);pintarCuenta();pintarNavProf();aviso('¡Listo! Tu progreso ya se guarda en Minerva.');});
-}
+/* ---------- 4 · Perfil de Minerva ----------
+   El alumno ya ha iniciado sesión en Minerva (misma web, mismo navegador). El servicio de EF
+   comprueba esa sesión con Minerva y guarda el progreso en su perfil, sin pedirle nada. */
+const MINERVA_URL='https://rafalillo97-ui.github.io/minerva-web/';
+function tokMinerva(){try{return localStorage.getItem('cpaes_token')||'';}catch(e){return '';}}
+async function huella(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ef:'+t));return Array.from(new Uint8Array(b)).slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('');}catch(e){return 'h'+t.length+t.slice(-6);}}
+function borrarLocal(){SYNC.concat(['ef_meta','ef_sync']).forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});}
+let vinculando=false;
+async function vincular(){if(!activo()||vinculando)return;vinculando=true;
+  try{const mt=tokMinerva(),a=auth();
+    if(!mt){/* sin sesión de Minerva: si había un alumno vinculado, ha salido; sus datos siguen en su perfil */
+      if(a){store0('ef_auth',null);borrarLocal();repintarActual();}pintarChip();pintarNavProf();return;}
+    const mh=await huella(mt);
+    if(a&&a.mh===mh&&Date.now()-(a.vt||0)<864e5){pintarChip();pintarNavProf();await sincronizar(true);return;}
+    pintarChip('Conectando con tu perfil…');
+    let r;try{r=await api('minerva',{mtk:mt});}catch(err){pintarChip(a?'Sin conexión: se guardará al volver':'');return;}
+    if(!r.ok){if(r.err==='minerva'){store0('ef_auth',null);if(a)borrarLocal();}pintarChip();pintarNavProf();return;}
+    const antes=read('ef_owner',null);if(antes&&antes!==r.email)borrarLocal();
+    store0('ef_owner',r.email);store0('ef_auth',{email:r.email,token:r.token,nombre:r.nombre,prof:!!r.prof,mh,vt:Date.now()});
+    aplicar(fusionar(paquete(),r.datos||{}));pintarNavProf();vinculando=false;await sincronizar(true);
+  }finally{vinculando=false;}}
+window.addEventListener('storage',e=>{if(e.key==='cpaes_token')vincular();});
 
 /* ---------- 5 · Panel del profesor ---------- */
-function pintarNavProf(){const n=document.querySelector('.navitem[data-sec="profesor"]');if(n)n.style.display=(auth()&&auth().prof)?'flex':'none';}
+function pintarNavProf(){const v=!!(auth()&&auth().prof),n=document.querySelector('.navitem[data-sec="profesor"]'),l=g('sl-prof');if(n)n.style.display=v?'flex':'none';if(l)l.style.display=v?'':'none';}
 function resumenAlumno(x){const d=x.datos||{},v=k=>d[k]?d[k].v:null;const pp=v('ef_pp'),log=v('ef_log')||[],chk=v('ef_chk')||{},done=v('ef_done')||{},cfg=v('ef_cfg')||{};
   const hoy=new Date();hoy.setHours(0,0,0,0);const lim=isoD(addDays(hoy,-14));
   const hechas=Object.keys(done).filter(k=>k>=lim).length;
@@ -1280,7 +1240,7 @@ async function pintarProfesor(){const el=g('profesor-body');if(!el)return;const 
   if(!r.ok){el.innerHTML='<div class="card"><p class="err">'+esc(r.err)+'</p></div>';return;}
   PANEL=r.alumnos.map(x=>Object.assign(x,{R:resumenAlumno(x)})).sort((p,q)=>q.R.al.length-p.R.al.length||(p.nombre||'').localeCompare(q.nombre||''));
   const n=PANEL.length,conAl=PANEL.filter(x=>x.R.al.length).length,act=PANEL.filter(x=>x.R.dias!=null&&x.R.dias<=7).length;
-  el.innerHTML='<div class="card"><h2>👨‍🏫 Panel del profesor</h2><div class="kpis"><div><b>'+n+'</b><span>alumnos con cuenta</span></div><div><b>'+act+'</b><span>han entrenado esta semana</span></div><div><b>'+conAl+'</b><span>necesitan atención</span></div></div>'+
+  el.innerHTML='<div class="card"><h2>👨‍🏫 Panel del profesor</h2><div class="kpis"><div><b>'+n+'</b><span>alumnos</span></div><div><b>'+act+'</b><span>han entrenado esta semana</span></div><div><b>'+conAl+'</b><span>necesitan atención</span></div></div>'+
     '<div class="btnrow" style="margin:10px 0"><input id="pf-q" class="search" placeholder="Buscar alumno…"><label class="chk"><input type="checkbox" id="pf-al"> Solo los que necesitan atención</label><button class="btn" id="pf-csv">Descargar tabla (CSV)</button><button class="btn" id="pf-rl">Actualizar</button></div>'+
     '<div style="overflow-x:auto"><table class="pf"><thead><tr><th class="l">Alumno</th><th>Nivel</th><th>Nota estimada</th><th>Sesiones (14 días)</th><th>Última actividad</th><th class="l">Atención</th></tr></thead><tbody id="pf-rows"></tbody></table></div></div><div id="pf-det"></div>';
   const filas=()=>{const q=(g('pf-q').value||'').toLowerCase(),solo=g('pf-al').checked;
@@ -1299,10 +1259,9 @@ function detalle(email){const x=PANEL.find(p=>p.email===email);if(!x)return;cons
     h+='<div class="grid2" style="margin-top:8px">'+['res','pot'].map(k=>'<div><h3>'+MIN[k].name+'</h3>'+grafica(k,pp,R.log)+'</div>').join('')+'</div>';}
   const revs=Object.entries(R.chk).sort((a,b)=>a[0]<b[0]?1:-1).slice(0,6);
   h+='<h3>Revisiones semanales</h3>'+(revs.length?'<ul>'+revs.map(([k,c])=>'<li>Semana del '+k.split('-').reverse().join('/')+': sesiones '+({todas:'todas',casi:'casi todas',mitad:'la mitad o menos'}[c.ses]||'—')+', cansancio '+c.can+'/5, sueño '+c.sue+', dolor '+c.dol+'/10'+(c.zona?' ('+(ZONAS[c.zona]||c.zona)+')':'')+'</li>').join('')+'</ul>':'<p class="small">Aún no ha hecho ninguna revisión.</p>');
-  h+='<div class="btnrow"><button class="btn" id="pf-reset">Restablecer su código</button></div><div id="pf-rmsg"></div></div>';
+  h+='</div>';
   g('pf-det').innerHTML=h;g('pf-det').scrollIntoView({behavior:'smooth'});
-  g('pf-reset').onclick=()=>{g('pf-rmsg').innerHTML='<div class="box warn"><p>El alumno podrá volver a crear la cuenta con el mismo correo y un código nuevo. No perderá sus datos.</p><button class="btn danger" id="pf-r2">Restablecer código</button></div>';
-    g('pf-r2').onclick=async()=>{const a=auth();const r=await api('resetpin',{email:a.email,token:a.token,alumno:email});g('pf-rmsg').innerHTML=r.ok?'<p class="small ok">Hecho. Dile que entre en «Crear cuenta» con su correo.</p>':'<p class="small err">'+esc(r.err)+'</p>';};};}
+}
 
 /* ---------- 6 · Motor de las herramientas (pitidos, voz, vibración, pantalla encendida) ---------- */
 let AC=null,wl=null,SND=read('ef_snd',{pit:true,voz:true});
@@ -1454,7 +1413,7 @@ function pintarHerramientas(){const el=g('herr-body');if(!el)return;let hoyH='';
    ['nat','🏊','Natación 50 m','Cronómetro con parcial de 25 m y pitido a tu ritmo objetivo.'],
    ['sim','🎯','Simulacro del examen','Las pruebas en orden, con descansos, apto y nota al final.']];
   let enMarco=false;try{enMarco=window.top!==window.self;}catch(x){enMarco=true;}
-  el.innerHTML=(enMarco?'<div class="banner">Para entrenar con el móvil, <b>abre Educación Física a pantalla completa</b>: así la pantalla no se apaga y los pitidos funcionan mejor. <a class="btn primary" style="margin-left:6px;display:inline-block;text-decoration:none" href="https://rafalillo97-ui.github.io/minerva-educacion-fisica/#herramientas" target="_blank" rel="noopener">Abrir a pantalla completa ↗</a>'+'<br><span class="small">Si no se abre, escribe en el navegador del móvil: <b>rafalillo97-ui.github.io/minerva-educacion-fisica</b> <button class="linkbtn" id="cp-url">copiar</button></span>'+(auth()?'':'<br><span class="small">Entra en <a class="ej" data-go="cuenta">Mi cuenta</a> para tener los mismos datos en cualquier dispositivo.</span>')+'</div>':'')+
+  el.innerHTML=(enMarco?'<div class="banner">Para entrenar con el móvil, <b>abre Educación Física a pantalla completa</b>: así la pantalla no se apaga y los pitidos funcionan mejor. <a class="btn primary" style="margin-left:6px;display:inline-block;text-decoration:none" href="https://rafalillo97-ui.github.io/minerva-educacion-fisica/#herramientas" target="_blank" rel="noopener">Abrir a pantalla completa ↗</a>'+'<br><span class="small">Si no se abre, escribe en el navegador del móvil: <b>rafalillo97-ui.github.io/minerva-educacion-fisica</b> <button class="linkbtn" id="cp-url">copiar</button></span>'+(auth()?'':'<br><span class="small">Entra en Minerva con tu cuenta y tu progreso se guardará en tu perfil.</span>')+'</div>':'')+
    '<div class="card"><h2>📅 Hoy te toca</h2>'+hoyH+'</div>'+
    '<div class="toolgrid">'+T.map(t=>'<button class="toolcard" data-tool="'+t[0]+'"><span class="ti">'+t[1]+'</span><b>'+t[2]+'</b><span>'+t[3]+'</span></button>').join('')+'</div>'+
    '<div class="card"><h2>📱 Úsalo en el móvil, sin instalar nada</h2><div class="grid2"><div><ul>'+
@@ -1542,15 +1501,15 @@ function aviso(t){let a=g('toast');if(!a){a=document.createElement('div');a.id='
 function enlazar(root){(root||document).querySelectorAll('[data-ej]').forEach(a=>{if(a.tagName==='A'||a.classList.contains('ejcard')){a.onclick=e=>{e.preventDefault();abrirFicha(a.dataset.ej);};}});
   (root||document).querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();cerrarFicha();nav(a.dataset.go);});
   (root||document).querySelectorAll('[data-tool]').forEach(b=>b.onclick=e=>{e.preventDefault();HERR[b.dataset.tool]&&HERR[b.dataset.tool]();});}
-function alNavegar(sec){if(sec==='herramientas')pintarHerramientas();if(sec==='ejercicios')pintarEjercicios();if(sec==='examen')pintarExamen();if(sec==='cuenta')pintarCuenta();if(sec==='profesor')pintarProfesor();
+function alNavegar(sec){if(sec==='herramientas')pintarHerramientas();if(sec==='ejercicios')pintarEjercicios();if(sec==='examen')pintarExamen();if(sec==='profesor')pintarProfesor();
   try{if(history.replaceState)history.replaceState(null,'','#'+sec);}catch(e){}}
 function repintarActual(){const s=document.querySelector('.sec.on');if(!s)return;const k=s.getAttribute('data-sec');if(k==='entreno')pintarEntreno();else alNavegar(k);}
 function iniciar(){initRun();pintarChip();pintarNavProf();
   g('ejm').onclick=e=>{if(e.target.id==='ejm')cerrarFicha();};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!g('ejm').hidden)cerrarFicha();});
-  g('acct-chip').onclick=()=>nav('cuenta');
+  g('acct-chip').onclick=()=>{if(auth()){sincronizar(true);return;}if(!tokMinerva()){if(window.top!==window.self)try{parent.postMessage('ef-close','*');}catch(e){}else location.href=MINERVA_URL;}else vincular();};
   enlazar(document);
-  const h=(location.hash||'').slice(1);if(h&&document.querySelector('.sec[data-sec="'+h+'"]'))nav(h);
-  if(auth())sincronizar(true);}
+  let h=(location.hash||'').slice(1);if(h==='cuenta')h='inicio';if(h&&document.querySelector('.sec[data-sec="'+h+'"]'))nav(h);
+  vincular();}
 return{enlazar,alNavegar,iniciar,repintarActual,abrirFicha,HERR,_fusionar:fusionar,_paquete:paquete};
 })();
 
